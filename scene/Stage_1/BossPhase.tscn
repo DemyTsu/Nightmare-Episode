@@ -1,0 +1,391 @@
+[gd_scene load_steps=21 format=2]
+
+[ext_resource path="res://scene/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scene/DoorSystem.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scene/HUD.tscn" type="PackedScene" id=3]
+[ext_resource path="res://script/Cloud.gd" type="Script" id=4]
+[ext_resource path="res://assets/Stage1/backk6.png" type="Texture" id=5]
+[ext_resource path="res://assets/Stage1/backk4.png" type="Texture" id=6]
+[ext_resource path="res://recourse/tileset1.tres" type="TileSet" id=7]
+[ext_resource path="res://assets/Stage1/farol9x.png" type="Texture" id=8]
+[ext_resource path="res://assets/Stage1/backk5.png" type="Texture" id=9]
+[ext_resource path="res://assets/Stage1/sun.png" type="Texture" id=10]
+[ext_resource path="res://script/Phase.gd" type="Script" id=11]
+[ext_resource path="res://scene/Stage_1/Boss-Taimor.tscn" type="PackedScene" id=12]
+[ext_resource path="res://assets/Stage1/TaimorSheet.png" type="Texture" id=13]
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 13 )
+region = Rect2( 0, 128, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 13 )
+region = Rect2( 32, 128, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 13 )
+region = Rect2( 64, 128, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 13 )
+region = Rect2( 0, 160, 32, 32 )
+
+[sub_resource type="SpriteFrames" id=7]
+animations = [ {
+"frames": [ SubResource( 3 ), SubResource( 4 ), SubResource( 5 ), SubResource( 6 ) ],
+"loop": true,
+"name": "anim",
+"speed": 5.0
+} ]
+
+[sub_resource type="Animation" id=1]
+resource_name = "Cutscene"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Boss:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( -0.1, 4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 228, 97 ), Vector2( 228, 97 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 67, 105 ), Vector2( 67, 105 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Boss/AnimatedSprite:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, false ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Boss/AnimatedSprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 2.2, 3.4, 5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 2, 0, 1, 0 ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Boss:idle")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("AnimatedSprite:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = false
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 1, 2.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 228, -69 ), Vector2( 228, -69 ), Vector2( 228, 97 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("AnimatedSprite:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 2.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Player:move")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Boss/ProvocationSFX:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 3.4, 3.9 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+
+[sub_resource type="Animation" id=2]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Boss:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 228, 96 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 67, 104 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Boss/AnimatedSprite:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Boss/AnimatedSprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 0 ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Boss:idle")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("AnimatedSprite:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 228, -69 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("AnimatedSprite:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Player:move")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Boss/ProvocationSFX:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+
+[node name="Node2D2" type="Node2D"]
+script = ExtResource( 11 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 7 )
+cell_size = Vector2( 16, 16 )
+collision_layer = 2
+collision_mask = 13
+format = 1
+tile_data = PoolIntArray( 2, 6, 196609, 16, 6, 196609, 65538, 6, 196609, 65552, 6, 196609, 131074, 6, 196609, 131088, 6, 196609, 196610, 6, 196609, 196624, 6, 196609, 262146, 6, 196609, 262160, 6, 196609, 327682, 6, 196609, 327696, 6, 196609, 393218, 6, 196609, 393232, 6, 196609, 458755, 7, 65537, 458756, 7, 65537, 458757, 7, 65537, 458758, 7, 65537, 458759, 7, 65537, 458760, 7, 65537, 458761, 7, 65537, 458762, 7, 65537, 458763, 7, 65537, 458764, 7, 65537, 458765, 7, 65537, 458766, 7, 65537, 458767, 7, 65537, 524291, 7, 65537, 524292, 7, 65537, 524293, 7, 65537, 524294, 7, 65537, 524295, 7, 65537, 524296, 7, 65537, 524297, 7, 65537, 524298, 7, 65537, 524299, 7, 65537, 524300, 7, 65537, 524301, 7, 65537, 524302, 7, 65537, 524303, 7, 65537, 589827, 7, 65537, 589828, 7, 65537, 589829, 7, 65537, 589830, 7, 65537, 589831, 7, 65537, 589832, 7, 65537, 589833, 7, 65537, 589834, 7, 65537, 589835, 7, 65537, 589836, 7, 65537, 589837, 7, 65537, 589838, 7, 65537, 589839, 7, 65537, 655363, 7, 65537, 655364, 7, 65537, 655365, 7, 65537, 655366, 7, 65537, 655367, 7, 65537, 655368, 7, 65537, 655369, 7, 65537, 655370, 7, 65537, 655371, 7, 65537, 655372, 7, 65537, 655373, 7, 65537, 655374, 7, 65537, 655375, 7, 65537, 720899, 7, 65537, 720900, 7, 65537, 720901, 7, 65537, 720902, 7, 65537, 720903, 7, 65537, 720904, 7, 65537, 720905, 7, 65537, 720906, 7, 65537, 720907, 7, 65537, 720908, 7, 65537, 720909, 7, 65537, 720910, 7, 65537, 720911, 7, 65537, 786435, 7, 65537, 786436, 7, 65537, 786437, 7, 65537, 786438, 7, 65537, 786439, 7, 65537, 786440, 7, 65537, 786441, 7, 65537, 786442, 7, 65537, 786443, 7, 65537, 786444, 7, 65537, 786445, 7, 65537, 786446, 7, 65537, 786447, 7, 65537, 851971, 7, 65537, 851972, 7, 65537, 851973, 7, 65537, 851974, 7, 65537, 851975, 7, 65537, 851976, 7, 65537, 851977, 7, 65537, 851978, 7, 65537, 851979, 7, 65537, 851980, 7, 65537, 851981, 7, 65537, 851982, 7, 65537, 851983, 7, 65537, 917507, 7, 65537, 917508, 7, 65537, 917509, 7, 65537, 917510, 7, 65537, 917511, 7, 65537, 917512, 7, 65537, 917513, 7, 65537, 917514, 7, 65537, 917515, 7, 65537, 917516, 7, 65537, 917517, 7, 65537, 917518, 7, 65537, 917519, 7, 65537, 983043, 7, 65537, 983044, 7, 65537, 983045, 7, 65537, 983046, 7, 65537, 983047, 7, 65537, 983048, 7, 65537, 983049, 7, 65537, 983050, 7, 65537, 983051, 7, 65537, 983052, 7, 65537, 983053, 7, 65537, 983054, 7, 65537, 983055, 7, 65537, 1048579, 7, 65537, 1048580, 7, 65537, 1048581, 7, 65537, 1048582, 7, 65537, 1048583, 7, 65537, 1048584, 7, 65537, 1048585, 7, 65537, 1048586, 7, 65537, 1048587, 7, 65537, 1048588, 7, 65537, 1048589, 7, 65537, 1048590, 7, 65537, 1048591, 7, 65537, 1114115, 7, 65537, 1114116, 7, 65537, 1114117, 7, 65537, 1114118, 7, 65537, 1114119, 7, 65537, 1114120, 7, 65537, 1114121, 7, 65537, 1114122, 7, 65537, 1114123, 7, 65537, 1114124, 7, 65537, 1114125, 7, 65537, 1114126, 7, 65537, 1114127, 7, 65537 )
+
+[node name="Farol" type="Sprite" parent="."]
+position = Vector2( 151, 101 )
+texture = ExtResource( 8 )
+
+[node name="ParallaxBackground2" type="ParallaxBackground" parent="."]
+layer = 1
+
+[node name="Clouds3" type="ParallaxLayer" parent="ParallaxBackground2"]
+position = Vector2( -3, 81 )
+motion_scale = Vector2( 0.4, 1 )
+motion_mirroring = Vector2( 128, 0 )
+script = ExtResource( 4 )
+scrollx = -9.5
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Clouds3"]
+position = Vector2( 0, -1 )
+texture = ExtResource( 6 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Clouds3/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 6 )
+
+[node name="Door" parent="." instance=ExtResource( 2 )]
+position = Vector2( 67, 96 )
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 67, 104 )
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+current = true
+zoom = Vector2( 0.4, 0.4 )
+limit_left = 0
+limit_top = -46
+limit_right = 307
+limit_bottom = 7
+smoothing_enabled = true
+editor_draw_limits = true
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Sky" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Sky"]
+position = Vector2( -1, 49 )
+texture = ExtResource( 9 )
+
+[node name="Sprite2" type="Sprite" parent="ParallaxBackground/Sky/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 9 )
+
+[node name="Sun" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2( -178, 24 )
+motion_scale = Vector2( 0, 1 )
+
+[node name="Sun" type="Sprite" parent="ParallaxBackground/Sun"]
+position = Vector2( 263, 21 )
+texture = ExtResource( 10 )
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground/Sun"]
+margin_left = -186.0
+margin_top = 100.0
+margin_right = 637.0
+margin_bottom = 237.0
+
+[node name="Clouds2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2( 0, -15 )
+motion_scale = Vector2( 0.3, 1 )
+motion_mirroring = Vector2( 128, 0 )
+script = ExtResource( 4 )
+scrollx = 5.5
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Clouds2"]
+position = Vector2( 0, -1 )
+texture = ExtResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Clouds2/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 5 )
+
+[node name="Clouds1" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.4, 1 )
+motion_mirroring = Vector2( 128, 0 )
+script = ExtResource( 4 )
+scrollx = 7.5
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Clouds1"]
+position = Vector2( 0, -1 )
+texture = ExtResource( 6 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Clouds1/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 6 )
+
+[node name="Control" parent="." instance=ExtResource( 3 )]
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+visible = false
+position = Vector2( 228, -69 )
+frames = SubResource( 7 )
+animation = "anim"
+speed_scale = 3.0
+playing = true
+
+[node name="Boss" parent="." instance=ExtResource( 12 )]
+position = Vector2( 228, 96 )
+idle = false
+
+[node name="AnimatedSprite" parent="Boss" index="1"]
+playing = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "Cutscene"
+anims/Cutscene = SubResource( 1 )
+anims/RESET = SubResource( 2 )
+
+[editable path="Boss"]

@@ -1,0 +1,147 @@
+[gd_scene load_steps=16 format=2]
+
+[ext_resource path="res://scene/HUD.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scene/Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://recourse/tileset1.tres" type="TileSet" id=3]
+[ext_resource path="res://script/Phase.gd" type="Script" id=4]
+[ext_resource path="res://scene/DoorSystem.tscn" type="PackedScene" id=5]
+[ext_resource path="res://script/Cloud.gd" type="Script" id=6]
+[ext_resource path="res://assets/Stage1/backk4.png" type="Texture" id=7]
+[ext_resource path="res://assets/Stage1/backk5.png" type="Texture" id=8]
+[ext_resource path="res://assets/Stage1/back2.png" type="Texture" id=9]
+[ext_resource path="res://assets/Stage1/backk3.png" type="Texture" id=10]
+[ext_resource path="res://assets/Stage1/back1.png" type="Texture" id=11]
+[ext_resource path="res://assets/Stage1/back3.png" type="Texture" id=12]
+[ext_resource path="res://assets/Stage1/farol3x.png" type="Texture" id=13]
+[ext_resource path="res://assets/Stage1/sun.png" type="Texture" id=14]
+[ext_resource path="res://recourse/tileset1decoration.tres" type="TileSet" id=15]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 4 )
+
+[node name="Farol3x" type="Sprite" parent="."]
+position = Vector2( 1232, 22 )
+texture = ExtResource( 13 )
+
+[node name="Door5" parent="." instance=ExtResource( 5 )]
+position = Vector2( 23, 112 )
+area_from_door = "res://scene/Stage_1/Phase4.tscn"
+
+[node name="TileMapDecoration" type="TileMap" parent="."]
+tile_set = ExtResource( 15 )
+cell_size = Vector2( 16, 16 )
+format = 1
+tile_data = PoolIntArray( 393252, 0, 0, 393253, 0, 0, 393254, 0, 0, 393255, 0, 1, 393256, 0, 3, 393257, 0, 1, 393258, 0, 1, 393259, 0, 0, 393260, 0, 0, 393261, 0, 0, 393262, 0, 0, 458752, 0, 1, 458753, 0, 1, 458754, 0, 1, 458755, 0, 0, 458756, 0, 0, 458757, 0, 0, 458758, 0, 0, 458759, 0, 0, 458760, 0, 0, 458761, 0, 0, 458762, 0, 1, 458763, 0, 1, 458764, 0, 1, 458765, 0, 0, 458766, 0, 0, 458767, 0, 0, 458768, 0, 0, 458769, 0, 0, 458770, 0, 0, 458771, 0, 0, 458772, 0, 0, 458773, 0, 0, 458774, 0, 0, 458775, 0, 0, 458776, 0, 0, 458777, 0, 0, 458778, 0, 0, 458779, 0, 0, 458780, 0, 0, 458781, 0, 0, 458782, 0, 0, 458783, 0, 0, 458784, 0, 0, 458785, 0, 0, 458786, 0, 0, 458787, 0, 0, 458799, 0, 0, 458800, 0, 0, 458801, 0, 0, 458802, 0, 0, 458803, 0, 0, 458804, 0, 0, 458805, 0, 0, 458806, 0, 1, 458807, 0, 1, 458808, 0, 1, 458809, 0, 1, 458810, 0, 0, 458811, 0, 0, 458812, 0, 0, 458813, 0, 0, 458814, 0, 0, 458815, 0, 0, 458816, 0, 0, 458817, 0, 0, 458818, 0, 0, 458819, 0, 0, 458820, 0, 0, 458821, 0, 0, 458822, 0, 0, 458823, 0, 0, 458824, 0, 1, 458825, 0, 1, 458826, 0, 1, 458827, 0, 1, 458828, 0, 1, 458829, 0, 1, 458830, 0, 1, 458831, 0, 1, 458832, 0, 1 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 3 )
+cell_size = Vector2( 16, 16 )
+collision_layer = 2
+collision_mask = 13
+format = 1
+tile_data = PoolIntArray( -131073, 0, 65537, -196527, 0, 65537, -65537, 0, 65537, -130991, 0, 65537, -1, 0, 65537, -65455, 0, 65537, 65535, 0, 65537, 81, 0, 65537, 131071, 0, 65537, 65617, 0, 65537, 196607, 0, 65537, 131153, 0, 65537, 262143, 0, 65537, 196689, 0, 65537, 327679, 0, 65537, 262225, 0, 65537, 393215, 0, 65537, 327761, 0, 65537, 458751, 0, 65537, 393297, 0, 65537, 524287, 0, 65537, 458788, 0, 1, 458789, 0, 1, 458790, 0, 1, 458791, 0, 1, 458792, 0, 1, 458793, 0, 1, 458794, 0, 1, 458795, 0, 1, 458796, 0, 1, 458797, 0, 1, 458798, 0, 1, 458833, 0, 65537, 589823, 0, 65537, 524288, 0, 1, 524289, 0, 1, 524290, 0, 1, 524291, 0, 1, 524292, 0, 1, 524293, 0, 1, 524294, 0, 1, 524295, 0, 1, 524296, 0, 1, 524297, 0, 1, 524298, 0, 1, 524299, 0, 1, 524300, 0, 1, 524301, 0, 1, 524302, 0, 1, 524303, 0, 1, 524304, 0, 1, 524305, 0, 1, 524306, 0, 1, 524307, 0, 1, 524308, 0, 1, 524309, 0, 1, 524310, 0, 1, 524311, 0, 1, 524312, 0, 1, 524313, 0, 1, 524314, 0, 1, 524315, 0, 1, 524316, 0, 1, 524317, 0, 1, 524318, 0, 1, 524319, 0, 1, 524320, 0, 1, 524321, 0, 1, 524322, 0, 1, 524323, 0, 1, 524324, 0, 65537, 524325, 0, 65537, 524326, 0, 65537, 524327, 0, 65537, 524328, 0, 65537, 524329, 0, 65537, 524330, 0, 65537, 524331, 0, 65537, 524332, 0, 65537, 524333, 0, 65537, 524334, 0, 65537, 524335, 0, 1, 524336, 0, 1, 524337, 0, 1, 524338, 0, 1, 524339, 0, 1, 524340, 0, 1, 524341, 0, 1, 524342, 0, 1, 524343, 0, 1, 524344, 0, 1, 524345, 0, 1, 524346, 0, 1, 524347, 0, 1, 524348, 0, 1, 524349, 0, 1, 524350, 0, 1, 524351, 0, 1, 524352, 0, 1, 524353, 0, 1, 524354, 0, 1, 524355, 0, 1, 524356, 0, 1, 524357, 0, 1, 524358, 0, 1, 524359, 0, 1, 524360, 0, 1, 524361, 0, 1, 524362, 0, 1, 524363, 0, 1, 524364, 0, 1, 524365, 0, 1, 524366, 0, 1, 524367, 0, 1, 524368, 0, 1, 524369, 0, 65537, 655359, 0, 65537, 589824, 0, 65537, 589825, 0, 65537, 589826, 0, 65537, 589827, 0, 65537, 589828, 0, 65537, 589829, 0, 65537, 589830, 0, 65537, 589831, 0, 65537, 589832, 0, 65537, 589833, 0, 65537, 589834, 0, 65537, 589835, 0, 65537, 589836, 0, 65537, 589837, 0, 65537, 589838, 0, 65537, 589839, 0, 65537, 589840, 0, 65537, 589841, 0, 65537, 589842, 0, 65537, 589843, 0, 65537, 589844, 0, 65537, 589845, 0, 65537, 589846, 0, 65537, 589847, 0, 65537, 589848, 0, 65537, 589849, 0, 65537, 589850, 0, 65537, 589851, 0, 65537, 589852, 0, 65537, 589853, 0, 65537, 589854, 0, 65537, 589855, 0, 65537, 589856, 0, 65537, 589857, 0, 65537, 589858, 0, 65537, 589859, 0, 65537, 589860, 0, 65537, 589861, 0, 65537, 589862, 0, 65537, 589863, 0, 65537, 589864, 0, 65537, 589865, 0, 65537, 589866, 0, 65537, 589867, 0, 65537, 589868, 0, 65537, 589869, 0, 65537, 589870, 0, 65537, 589871, 0, 65537, 589872, 0, 65537, 589873, 0, 65537, 589874, 0, 65537, 589875, 0, 65537, 589876, 0, 65537, 589877, 0, 65537, 589878, 0, 65537, 589879, 0, 65537, 589880, 0, 65537, 589881, 0, 65537, 589882, 0, 65537, 589883, 0, 65537, 589884, 0, 65537, 589885, 0, 65537, 589886, 0, 65537, 589887, 0, 65537, 589888, 0, 65537, 589889, 0, 65537, 589890, 0, 65537, 589891, 0, 65537, 589892, 0, 65537, 589893, 0, 65537, 589894, 0, 65537, 589895, 0, 65537, 589896, 0, 65537, 589897, 0, 65537, 589898, 0, 65537, 589899, 0, 65537, 589900, 0, 65537, 589901, 0, 65537, 589902, 0, 65537, 589903, 0, 65537, 589904, 0, 65537, 589905, 0, 65537 )
+
+[node name="Door6" parent="." instance=ExtResource( 5 )]
+position = Vector2( 1201, 112 )
+area_from_door = "res://scene/Stage_1/Cutscene1.tscn"
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( 23, 120 )
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+current = true
+zoom = Vector2( 0.4, 0.4 )
+limit_left = 0
+limit_top = -46
+limit_right = 1297
+limit_bottom = 7
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Sky" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.45, 1 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Sky"]
+position = Vector2( 0, -1 )
+texture = ExtResource( 8 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Sky/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 8 )
+
+[node name="Sun" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2( -178, 24 )
+motion_scale = Vector2( 0, 1 )
+
+[node name="Sun" type="Sprite" parent="ParallaxBackground/Sun"]
+position = Vector2( 263, 28 )
+texture = ExtResource( 14 )
+
+[node name="Clouds1" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.4, 1 )
+motion_mirroring = Vector2( 128, 0 )
+script = ExtResource( 6 )
+scrollx = -7.5
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Clouds1"]
+position = Vector2( 0, -1 )
+texture = ExtResource( 7 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Clouds1/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 7 )
+
+[node name="Florest3" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.45, 1 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest3"]
+position = Vector2( 0, -1 )
+texture = ExtResource( 10 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest3/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 10 )
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground/Florest3"]
+margin_left = -64.0
+margin_top = 127.0
+margin_right = 324.0
+margin_bottom = 167.0
+color = Color( 0, 0.721569, 0, 1 )
+
+[node name="Florest2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.7, 1 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest2"]
+texture = ExtResource( 12 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest2/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 12 )
+
+[node name="Florest1" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.8, 1 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest1"]
+texture = ExtResource( 9 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest1/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 9 )
+
+[node name="Florest" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.8, 1 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest"]
+texture = ExtResource( 11 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 11 )
+
+[node name="Control" parent="." instance=ExtResource( 1 )]

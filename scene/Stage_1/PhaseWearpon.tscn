@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://scene/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://recourse/tileset1.tres" type="TileSet" id=2]
+[ext_resource path="res://scene/HUD.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scene/DoorSystem.tscn" type="PackedScene" id=4]
+[ext_resource path="res://recourse/tileset1decoration.tres" type="TileSet" id=5]
+[ext_resource path="res://script/Phase.gd" type="Script" id=6]
+[ext_resource path="res://script/EnemySpawn.gd" type="Script" id=7]
+[ext_resource path="res://recourse/enemie.tres" type="TileSet" id=8]
+
+[node name="Node2D2" type="Node2D"]
+script = ExtResource( 6 )
+
+[node name="TileMapDecoration" type="TileMap" parent="."]
+tile_set = ExtResource( 5 )
+cell_size = Vector2( 16, 16 )
+format = 1
+tile_data = PoolIntArray( -65521, 0, 65539, 15, 0, 65538, 65551, 0, 65538, 65552, 0, 65539, 131081, 0, 1, 131082, 0, 1, 131086, 0, 0, 131087, 0, 65538, 131088, 0, 65538, 131089, 0, 0, 131090, 0, 0, 131091, 0, 0, 196613, 0, 1, 196614, 0, 1, 262147, 0, 65539, 393214, 0, 0, 393215, 0, 0, 327680, 0, 0, 327681, 0, 0, 327683, 0, 65538, 393218, 0, 0, 393219, 0, 65538, 393228, 0, 2, 458755, 0, 65538, 458756, 0, 0, 458759, 0, 0, 458760, 0, 0, 458763, 0, 0, 458764, 0, 0, 458765, 0, 0 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 2 )
+cell_size = Vector2( 16, 16 )
+collision_layer = 3
+collision_mask = 3
+format = 1
+tile_data = PoolIntArray( 196617, 0, 196608, 196618, 0, 196610, 196622, 0, 196608, 196623, 0, 196609, 196624, 0, 196609, 196625, 0, 196609, 196626, 0, 196609, 196627, 0, 196609, 262149, 0, 196608, 262150, 0, 196610, 262153, 0, 196611, 262154, 0, 196611, 262158, 0, 196611, 262159, 0, 196611, 262160, 0, 196611, 262161, 0, 196611, 262162, 0, 196611, 262163, 0, 196611, 327685, 0, 196611, 327686, 0, 196611, 327689, 0, 196611, 327690, 0, 196611, 327694, 0, 196611, 327695, 0, 196611, 327696, 0, 196611, 327697, 0, 196611, 327698, 0, 196611, 327699, 0, 196611, 458750, 0, 1, 458751, 0, 1, 393216, 0, 1, 393217, 0, 1, 393218, 6, 3, 393221, 0, 196611, 393222, 0, 196611, 393225, 0, 196611, 393226, 0, 196611, 393230, 0, 196611, 393231, 0, 196611, 393232, 0, 196611, 393233, 0, 196611, 393234, 0, 196611, 393235, 0, 196611, 524286, 0, 196611, 524287, 0, 196611, 458752, 0, 196611, 458753, 0, 196611, 458754, 6, 196611, 458755, 6, 131074, 458756, 6, 131075, 458757, 0, 196611, 458758, 0, 196611, 458761, 0, 196611, 458762, 0, 196611, 458766, 0, 196611, 458767, 0, 196611, 458768, 0, 196611, 458769, 0, 196611, 458770, 0, 196611, 458771, 0, 196611, 589822, 0, 65537, 589823, 0, 65537, 524288, 0, 65537, 524289, 0, 65537, 524290, 0, 65537, 524291, 0, 65537, 524292, 6, 196611, 524293, 0, 1, 524294, 0, 1, 524295, 0, 1, 524296, 0, 1, 524297, 0, 1, 524298, 0, 1, 524299, 0, 1, 524300, 0, 1, 524301, 0, 1, 524302, 0, 1, 524303, 0, 1, 524304, 0, 1, 524305, 0, 1, 524306, 0, 1, 524307, 0, 1, 655358, 0, 65537, 655359, 0, 65537, 589824, 0, 65537, 589825, 0, 65537, 589826, 0, 65537, 589827, 0, 65537, 589828, 0, 65537, 589829, 0, 65537, 589830, 0, 65537, 589831, 0, 65537, 589832, 0, 65537, 589833, 0, 65537, 589834, 0, 65537, 589835, 0, 65537, 589836, 0, 65537, 589837, 0, 65537, 589838, 0, 65537, 589839, 0, 65537, 589840, 0, 65537, 589841, 0, 65537, 589842, 0, 65537, 589843, 0, 65537 )
+
+[node name="TileMapEnemie" type="TileMap" parent="."]
+tile_set = ExtResource( 8 )
+cell_size = Vector2( 16, 16 )
+format = 1
+tile_data = PoolIntArray( 131086, 0, 0, 131089, 0, 0 )
+script = ExtResource( 7 )
+
+[node name="Door" parent="." instance=ExtResource( 4 )]
+position = Vector2( 280, 112 )
+area_from_door = "res://scene/Stage_1/Phase1.tscn"
+
+[node name="Door2" parent="." instance=ExtResource( 4 )]
+position = Vector2( 298, 32 )
+area_from_door = "res://scene/Stage_1/Phase2.tscn"
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 280, 120 )
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2( -62, 0 )
+current = true
+zoom = Vector2( 0.4, 0.4 )
+limit_left = 0
+limit_top = -46
+limit_right = 307
+limit_bottom = 7
+
+[node name="Control" parent="." instance=ExtResource( 3 )]

@@ -1,0 +1,807 @@
+[gd_scene load_steps=30 format=2]
+
+[ext_resource path="res://script/Menu.gd" type="Script" id=1]
+[ext_resource path="res://assets/logoIncomplet2.png" type="Texture" id=2]
+[ext_resource path="res://assets/orbSheet.png" type="Texture" id=3]
+[ext_resource path="res://script/Intro.gd" type="Script" id=4]
+[ext_resource path="res://assets/islandPurple.png" type="Texture" id=5]
+[ext_resource path="res://assets/logoIncomplet1.png" type="Texture" id=6]
+[ext_resource path="res://assets/logoIncomplet3.png" type="Texture" id=7]
+[ext_resource path="res://assets/Stage1/logoIncomplet4.png" type="Texture" id=8]
+[ext_resource path="res://assets/text1.png" type="Texture" id=9]
+[ext_resource path="res://script/Cloud.gd" type="Script" id=10]
+[ext_resource path="res://assets/Stage1/backk4.png" type="Texture" id=11]
+[ext_resource path="res://assets/text2.png" type="Texture" id=12]
+[ext_resource path="res://assets/text3.png" type="Texture" id=13]
+[ext_resource path="res://assets/Stage1/backk6.png" type="Texture" id=14]
+
+[sub_resource type="Animation" id=6]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 1.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:particules")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("../AnimatedSprite2:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 512, 672 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("../../Logo/Night:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( -137.096, 260 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("../../Logo/Mare:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 969.904, 260 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("../../ParallaxBackground/ColorRect:color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("../../Logo/Episode:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1001, 264 ) ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("../../Logo/Line:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( -158, 260 ) ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("../../ParallaxBackground:transform")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Transform2D( 1, 0, 0, 1, 0, 188 ) ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("../../UI:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("../../ColorRect2:rect_position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 356, 254 ) ]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("../../ColorRect2:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/15/type = "value"
+tracks/15/path = NodePath("../../UI:UI")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/16/type = "value"
+tracks/16/path = NodePath("../../Node2D:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( -3.096, 156.224 ) ]
+}
+tracks/17/type = "value"
+tracks/17/path = NodePath("../..:UI")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/18/type = "value"
+tracks/18/path = NodePath("../..:scene_options")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+
+[sub_resource type="Animation" id=11]
+resource_name = "Title"
+length = 4.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/path = NodePath("../../Logo/Night:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1.4, 3, 3.2, 3.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -137.096, 260 ), Vector2( 410, 260 ), Vector2( 410, 260 ), Vector2( 410, 260 ), Vector2( 410, 116 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../../Logo/Mare:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1.4, 3, 3.2, 3.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 969.904, 260 ), Vector2( 410, 260 ), Vector2( 410, 260 ), Vector2( 410, 260 ), Vector2( 410, 116 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../../ParallaxBackground/ColorRect:color")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 1.3, 1.4, 2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 1 ), Color( 1, 1, 1, 1 ), Color( 0, 0.470588, 0.972549, 1 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("../../Logo/Episode:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 1.4, 2, 3, 3.2, 3.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1001, 264 ), Vector2( 1001, 264 ), Vector2( 410, 264 ), Vector2( 410, 264 ), Vector2( 410, 260 ), Vector2( 410, 116 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("../../Logo/Line:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 2, 2.5, 3, 3.2, 3.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -158, 260 ), Vector2( -158, 260 ), Vector2( 410, 260 ), Vector2( 410, 260 ), Vector2( 410, 260 ), Vector2( 410, 116 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("../../ParallaxBackground:transform")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 1.4, 2.7 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Transform2D( 1, 0, 0, 1, 0, 188 ), Transform2D( 1, 0, 0, 1, 0, 188 ), Transform2D( 1, 0, 0, 1, 0, 0 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("../../UI:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 3.45 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("../../ColorRect2:rect_position")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 3.65, 4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 356, 254 ), Vector2( 356, 254 ), Vector2( -68.096, 254 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("../../ColorRect2:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 3.45 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("../../UI:UI")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0, 4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("../../Node2D:position")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0, 1.35, 4.55 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -3.096, 156.224 ), Vector2( -3.096, 156.224 ), Vector2( 0.903999, -8.776 ) ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath(".:material:shader_param/progress")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("../..:UI")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0, 4.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+
+[sub_resource type="Animation" id=7]
+resource_name = "orb_animation_dead"
+length = 16.0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 2.1, 3, 3.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 1.0, 2.0, 4.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:particules")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 4.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 4.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("../AnimatedSprite2:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 5.6, 7.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 512, 672 ), Vector2( 512, 672 ), Vector2( 512, 360 ) ]
+}
+
+[sub_resource type="Animation" id=16]
+resource_name = "transition"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:material:shader_param/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 1.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../..:UI")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../..:scene_options")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+
+[sub_resource type="Shader" id=15]
+code = "shader_type canvas_item;
+
+	uniform float screen_width = 1920;
+	uniform float screen_height = 1080;
+	uniform vec2 center = vec2(0.5f);
+	uniform vec2 player = vec2(0.5f);
+
+	uniform float progress : hint_range(0,1);
+	uniform float pixel_size = 15;
+	uniform float circle_size : hint_range(0,2) = 1.5f;
+	uniform float curtains : hint_range(0,1) = 1;
+
+	uniform int type : hint_range(0,4) = 0;
+
+	void fragment() {
+		//Tipo Diamante Pixel
+		if (type == 0) {
+			float xFraction = fract(FRAGCOORD.x / pixel_size);
+			float yFraction = fract(FRAGCOORD.y / pixel_size);
+			
+			float xDistance = abs(xFraction - 0.5);
+			float yDistance = abs(yFraction - 0.5);
+
+			if (xDistance + yDistance + UV.x + UV.y > progress * 4.0) {
+				discard;
+			}
+		}
+	}"
+
+[sub_resource type="ShaderMaterial" id=13]
+shader = SubResource( 15 )
+shader_param/screen_width = 1920.0
+shader_param/screen_height = 1080.0
+shader_param/center = Vector2( 0.5, 0.5 )
+shader_param/player = Vector2( 0.5, 0.5 )
+shader_param/progress = 0.0
+shader_param/pixel_size = 16.0
+shader_param/circle_size = 1.5
+shader_param/curtains = 1.0
+shader_param/type = 0
+
+[sub_resource type="Shader" id=17]
+code = "shader_type canvas_item;
+
+	uniform float screen_width = 1920;
+	uniform float screen_height = 1080;
+	uniform vec2 center = vec2(0.5f);
+	uniform vec2 player = vec2(0.5f);
+
+	uniform float progress : hint_range(0,1);
+	uniform float pixel_size = 15;
+	uniform float circle_size : hint_range(0,2) = 1.5f;
+	uniform float curtains : hint_range(0,1) = 1;
+
+	uniform int type : hint_range(0,4) = 0;
+
+	void fragment() {
+		//Tipo Diamante Pixel
+		if (type == 0) {
+			float xFraction = fract(FRAGCOORD.x / pixel_size);
+			float yFraction = fract(FRAGCOORD.y / pixel_size);
+			
+			float xDistance = abs(xFraction - 0.5);
+			float yDistance = abs(yFraction - 0.5);
+
+			if (xDistance + yDistance + UV.x + UV.y > progress * 4.0) {
+				discard;
+			}
+		}
+	}"
+
+[sub_resource type="ShaderMaterial" id=18]
+shader = SubResource( 17 )
+shader_param/screen_width = 1920.0
+shader_param/screen_height = 1080.0
+shader_param/center = Vector2( 0.5, 0.5 )
+shader_param/player = Vector2( 0.5, 0.5 )
+shader_param/progress = 0.0
+shader_param/pixel_size = 16.0
+shader_param/circle_size = 1.5
+shader_param/curtains = 1.0
+shader_param/type = 0
+
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 5 )
+region = Rect2( 0, 0, 64, 64 )
+
+[sub_resource type="SpriteFrames" id=9]
+animations = [ {
+"frames": [ SubResource( 10 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 3 )
+region = Rect2( 16, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=14]
+atlas = ExtResource( 3 )
+region = Rect2( 32, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 16, 16, 16 )
+
+[sub_resource type="SpriteFrames" id=5]
+animations = [ {
+"frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 14 ), SubResource( 4 ) ],
+"loop": true,
+"name": "orb",
+"speed": 5.0
+} ]
+
+[node name="Menu" type="Control"]
+anchor_left = 0.109
+anchor_top = 0.173
+anchor_right = 0.374
+anchor_bottom = 0.42
+margin_left = -111.616
+margin_top = -103.8
+margin_right = 646.024
+margin_bottom = 348.0
+script = ExtResource( 1 )
+UI = true
+
+[node name="Logo" type="Node2D" parent="."]
+
+[node name="Line" type="Sprite" parent="Logo"]
+position = Vector2( 410, 116 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 8 )
+
+[node name="Night" type="Sprite" parent="Logo"]
+position = Vector2( 410, 116 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 6 )
+
+[node name="Mare" type="Sprite" parent="Logo"]
+position = Vector2( 410, 116 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 2 )
+
+[node name="Episode" type="Sprite" parent="Logo"]
+position = Vector2( 410, 116 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 7 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("fill")
+autoplay = "Title"
+reset_on_save = false
+playback_speed = 1.5
+anims/RESET = SubResource( 6 )
+anims/Title = SubResource( 11 )
+anims/orb_animation_dead = SubResource( 7 )
+anims/transition = SubResource( 16 )
+
+[node name="ColorRect" type="ColorRect" parent="AnimationPlayer"]
+material = SubResource( 13 )
+margin_right = 771.0
+margin_bottom = 514.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="fill" type="ColorRect" parent="AnimationPlayer"]
+material = SubResource( 18 )
+margin_left = -28.0
+margin_top = -15.0
+margin_right = 932.0
+margin_bottom = 595.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+scroll_limit_begin = Vector2( -384, 0 )
+scroll_limit_end = Vector2( 384, 0 )
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground"]
+margin_left = -28.0
+margin_top = -261.0
+margin_right = 933.0
+margin_bottom = 573.0
+color = Color( 0, 0.470588, 0.972549, 1 )
+
+[node name="AnimatedSprite2" type="AnimatedSprite" parent="."]
+visible = false
+position = Vector2( 512, 672 )
+scale = Vector2( 4, 4 )
+frames = SubResource( 9 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="AnimatedSprite2"]
+position = Vector2( -23, -98 )
+frames = SubResource( 5 )
+animation = "orb"
+script = ExtResource( 4 )
+particules = true
+
+[node name="UI" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -67.676
+margin_top = -342.04
+margin_right = -67.676
+margin_bottom = 236.224
+rect_scale = Vector2( 3, 3 )
+
+[node name="Text2" type="Sprite" parent="UI"]
+texture = ExtResource( 12 )
+
+[node name="Text3" type="Sprite" parent="UI"]
+modulate = Color( 0, 0, 0, 1 )
+position = Vector2( 3, 15 )
+texture = ExtResource( 13 )
+
+[node name="Text1" type="Sprite" parent="UI"]
+modulate = Color( 0, 0, 0, 1 )
+position = Vector2( 1, 30 )
+texture = ExtResource( 9 )
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+margin_left = -68.096
+margin_top = 254.0
+margin_right = 27.9039
+margin_bottom = 343.0
+color = Color( 0, 0.470588, 0.972549, 1 )
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2( 0.903999, -8.776 )
+
+[node name="Cloud" type="Sprite" parent="Node2D"]
+position = Vector2( 0.903999, 284.224 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 14 )
+script = ExtResource( 10 )
+scrollx = -55.0
+type = 3
+
+[node name="Sprite2" type="Sprite" parent="Node2D/Cloud"]
+position = Vector2( 128, 0 )
+texture = ExtResource( 14 )
+
+[node name="Sprite2" type="Sprite" parent="Node2D/Cloud/Sprite2"]
+position = Vector2( 128, -7.62939e-06 )
+texture = ExtResource( 14 )
+
+[node name="Sprite3" type="Sprite" parent="Node2D/Cloud/Sprite2/Sprite2"]
+position = Vector2( -384, 0 )
+texture = ExtResource( 14 )
+
+[node name="Sprite3" type="Sprite" parent="Node2D/Cloud/Sprite2/Sprite2/Sprite3"]
+position = Vector2( -128, 1.52588e-05 )
+texture = ExtResource( 14 )
+
+[node name="Cloud2" type="Sprite" parent="Node2D"]
+position = Vector2( -0.0960007, 328.224 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 11 )
+script = ExtResource( 10 )
+scrollx = -75.0
+type = 3
+
+[node name="Sprite2" type="Sprite" parent="Node2D/Cloud2"]
+position = Vector2( 128, 0 )
+texture = ExtResource( 11 )
+
+[node name="Sprite2" type="Sprite" parent="Node2D/Cloud2/Sprite2"]
+position = Vector2( 128, -7.62939e-06 )
+texture = ExtResource( 11 )
+
+[node name="Sprite3" type="Sprite" parent="Node2D/Cloud2/Sprite2/Sprite2"]
+position = Vector2( -384, 0 )
+texture = ExtResource( 11 )
+
+[node name="Sprite3" type="Sprite" parent="Node2D/Cloud2/Sprite2/Sprite2/Sprite3"]
+position = Vector2( -128, 1.52588e-05 )
+texture = ExtResource( 11 )

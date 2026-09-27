@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=2]
+
+[ext_resource path="res://scene/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scene/HUD.tscn" type="PackedScene" id=2]
+[ext_resource path="res://recourse/tileset1.tres" type="TileSet" id=3]
+[ext_resource path="res://assets/Stage2/Clouds.png" type="Texture" id=4]
+[ext_resource path="res://recourse/tileset1decoration.tres" type="TileSet" id=5]
+[ext_resource path="res://assets/Stage2/Plants.png" type="Texture" id=6]
+[ext_resource path="res://assets/Stage2/Moon.png" type="Texture" id=7]
+[ext_resource path="res://script/Cloud.gd" type="Script" id=8]
+[ext_resource path="res://scene/DoorSystem.tscn" type="PackedScene" id=9]
+[ext_resource path="res://script/Phase.gd" type="Script" id=10]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 10 )
+
+[node name="TileMap2" type="TileMap" parent="."]
+tile_set = ExtResource( 5 )
+cell_size = Vector2( 16, 16 )
+format = 1
+tile_data = PoolIntArray( 393222, 0, 3, 458752, 0, 0, 458753, 0, 0, 458754, 0, 0, 458755, 0, 0, 458756, 0, 1, 458757, 0, 1, 458758, 0, 0, 458759, 0, 0, 458760, 0, 0, 458761, 0, 0, 458762, 0, 1, 458763, 0, 1, 458764, 0, 1, 458765, 0, 1, 458766, 0, 1, 458767, 0, 0, 458768, 0, 0, 458769, 0, 0, 458770, 0, 0, 458771, 0, 0 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 3 )
+cell_size = Vector2( 16, 16 )
+format = 1
+tile_data = PoolIntArray( -131074, 0, 65538, -196588, 0, 65538, -65538, 0, 65538, -131052, 0, 65538, -2, 0, 65538, -65516, 0, 65538, 65534, 0, 65538, 20, 0, 65538, 131070, 0, 65538, 65556, 0, 65538, 196606, 0, 65538, 131092, 0, 65538, 262142, 0, 65538, 196628, 0, 65538, 327678, 0, 65538, 262164, 0, 65538, 393214, 0, 65538, 327700, 0, 65538, 458750, 0, 65538, 393236, 0, 65538, 524286, 0, 65538, 458772, 0, 65538, 589823, 0, 1, 524288, 0, 1, 524289, 0, 1, 524290, 0, 1, 524291, 0, 1, 524292, 0, 1, 524293, 0, 1, 524294, 0, 1, 524295, 0, 1, 524296, 0, 1, 524297, 0, 1, 524298, 0, 1, 524299, 0, 1, 524300, 0, 1, 524301, 0, 1, 524302, 0, 1, 524303, 0, 1, 524304, 0, 1, 524305, 0, 1, 524306, 0, 1, 524307, 0, 1, 655359, 0, 65537, 589824, 0, 65537, 589825, 0, 65537, 589826, 0, 65537, 589827, 0, 65537, 589828, 0, 65537, 589829, 0, 65537, 589830, 0, 65537, 589831, 0, 65537, 589832, 0, 65537, 589833, 0, 65537, 589834, 0, 65537, 589835, 0, 65537, 589836, 0, 65537, 589837, 0, 65537, 589838, 0, 65537, 589839, 0, 65537, 589840, 0, 65537, 589841, 0, 65537, 589842, 0, 65537, 589843, 0, 65537 )
+
+[node name="Door" parent="." instance=ExtResource( 9 )]
+position = Vector2( 281, 112 )
+area_from_door = "res://scene/Stage_2/Phase2.tscn"
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 21, 121 )
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2( -1, 1 )
+current = true
+zoom = Vector2( 0.4, 0.4 )
+limit_left = 0
+limit_top = -46
+limit_right = 307
+limit_bottom = 7
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2( -21, 73 )
+motion_scale = Vector2( 0.3, 1 )
+motion_mirroring = Vector2( 128, 0 )
+script = ExtResource( 8 )
+scrollx = -7.5
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/ParallaxLayer2"]
+texture = ExtResource( 4 )
+
+[node name="Sprite2" type="Sprite" parent="ParallaxBackground/ParallaxLayer2/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 4 )
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground/ParallaxLayer2"]
+margin_left = -68.0
+margin_top = -175.0
+margin_right = 336.0
+margin_bottom = -59.0
+color = Color( 0.407843, 0.266667, 0.988235, 1 )
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2( -21, 73 )
+motion_scale = Vector2( 0, 1 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/ParallaxLayer3"]
+position = Vector2( 28, -31 )
+texture = ExtResource( 7 )
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2( 61, 81 )
+texture = ExtResource( 6 )
+
+[node name="Sprite2" type="Sprite" parent="ParallaxBackground/ParallaxLayer/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 6 )
+
+[node name="Control" parent="." instance=ExtResource( 2 )]
