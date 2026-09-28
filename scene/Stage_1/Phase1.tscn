@@ -16,9 +16,7 @@
 [ext_resource path="res://assets/Stage1/backk5.png" type="Texture" id=14]
 [ext_resource path="res://recourse/tileset1decoration.tres" type="TileSet" id=15]
 [ext_resource path="res://recourse/enemie.tres" type="TileSet" id=16]
-
-[sub_resource type="StreamTexture" id=1]
-load_path = "res://.import/backk1.png-381100c2fa6f2f25c982ed39758eb974.stex"
+[ext_resource path="res://assets/Stage1/backk1.png" type="Texture" id=17]
 
 [node name="Node2D2" type="Node2D"]
 script = ExtResource( 12 )
@@ -47,7 +45,7 @@ tile_data = PoolIntArray( -196526, 0, 65537, -130990, 0, 65537, -65454, 0, 65537
 tile_set = ExtResource( 16 )
 cell_size = Vector2( 16, 16 )
 format = 1
-tile_data = PoolIntArray( 393220, 0, 0, 393221, 0, 0, 393222, 0, 0, 393223, 0, 0, 393224, 0, 0, 393225, 0, 0, 524291, 0, 0 )
+tile_data = PoolIntArray( -65496, 0, 0, 65570, 0, 0, 131109, 0, 0, 327705, 0, 0, 524301, 0, 0 )
 script = ExtResource( 8 )
 
 [node name="Player" parent="." instance=ExtResource( 5 )]
@@ -130,11 +128,11 @@ motion_mirroring = Vector2( 128, 0 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest1"]
 position = Vector2( 0, -1 )
-texture = SubResource( 1 )
+texture = ExtResource( 17 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest1/Sprite"]
 position = Vector2( 256, 0 )
-texture = SubResource( 1 )
+texture = ExtResource( 17 )
 
 [node name="Arbust2" type="ParallaxLayer" parent="ParallaxBackground"]
 motion_scale = Vector2( 0.9, 1 )
@@ -169,5 +167,3 @@ margin_bottom = 198.0
 color = Color( 0.721569, 0.972549, 0.0941176, 1 )
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[editable path="Door"]

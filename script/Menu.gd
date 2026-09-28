@@ -9,8 +9,10 @@ func _process(delta):
 	if UI == true:
 		if Input.is_action_just_pressed("up"):
 			options -= 1
+			$SoundSelectSFX.playing = true
 		if Input.is_action_just_pressed("down"):
 			options += 1
+			$SoundSelectSFX.playing = true
 			
 		options = clamp(options, 0, 2)
 		
@@ -29,6 +31,7 @@ func _process(delta):
 			
 			if Input.is_action_just_pressed("jump"):
 				get_tree().change_scene("res://scene/Stage_1/Phase1.tscn")
+				$SoundSelectedSFX.playing = true
 		elif options == 1:
 			$UI/Text2.modulate = Color(0,0,0)
 			#$UI/Text2.position.y += (5 - $Text2.position.y / 3) * Global.deltal
@@ -44,6 +47,7 @@ func _process(delta):
 			
 			if Input.is_action_just_pressed("jump"):
 				$AnimationPlayer.play("transition")
+				$SoundSelectedSFX.playing = true
 		elif options == 2:
 			$UI/Text2.modulate = Color(0,0,0)
 			#$UI/Text2.position.y += (-5 - $Text2.position.y / 3) * Global.deltal
@@ -59,4 +63,5 @@ func _process(delta):
 			
 			if Input.is_action_just_pressed("jump"):
 				OS.shell_open("https://noahtsu.itch.io")
+				$SoundSelectedSFX.playing = true
 

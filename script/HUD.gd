@@ -7,11 +7,11 @@ extends CanvasLayer
 
 var score = 0
 func _process(delta):
-	$ColorRect/Life.rect_size.x = 16 * Global.player_life
+	$ColorRect/Stars/Life.rect_size.x = 16 * Global.player_life
 	if Global.player_life > 0:
-		$ColorRect/Life.visible = true
+		$ColorRect/Stars/Life.visible = true
 	elif Global.player_life <= 0:
-		$ColorRect/Life.visible = false
+		$ColorRect/Stars/Life.visible = false
 	
 	$ColorRect/Power.value = Global.player_power
 	

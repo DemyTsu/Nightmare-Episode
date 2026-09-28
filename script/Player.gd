@@ -72,8 +72,12 @@ func _physics_process(delta):
 		if speed_x > 13: speed_x = 13
 	if speed_x < 0: speed_x = 0
 	
-	if velocity.x > 0: $AnimatedSprite.flip_h = false
-	if velocity.x < 0: $AnimatedSprite.flip_h = true
+	if velocity.x > 0: 
+		$AnimatedSprite.flip_h = false
+		$Position2D.position.x = -9
+	if velocity.x < 0: 
+		$AnimatedSprite.flip_h = true
+		$Position2D.position.x = 9
 	
 	if is_on_floor(): velocity.x *= 0.87
 	#--------LIMIT VELOCITY.X--------------
@@ -83,19 +87,21 @@ func _physics_process(delta):
 	#--------FLOOR----------
 	if is_on_floor():
 		if not Global.door_cutscene and key_jump and not died:
-			velocity.y = -220
-			snap_select = Vector2.ZERO
-			$JumpSFX.playing = true
+			if move:
+				velocity.y = -220
+				snap_select = Vector2.ZERO
+				$JumpSFX.playing = true
 		jump_force -= 0.7 * Global.deltal
 	else:
 		velocity.y += gravity_y  * delta
 		jump_force = 3
 	#--------SHOOT KEY------------------
 	if key_after_puff and power >= 0.4 and not died:
-		shoot()
-		shoot = 3
-		power -= 1
-		$AttackSFX.playing = true
+		if move:
+			shoot()
+			shoot = 3
+			power -= 1
+			$AttackSFX.playing = true
 	shoot -= 0.2
 	power += 0.02 
 	
@@ -184,7 +190,7 @@ func back():
 
 
 func _on_Area2D_area_entered(area):
-	if recuperation > 9.9 and area.is_in_group("Danger") or recuperation > 9.9 and area.is_in_group("Mortal"):
+	if recuperation > 9.9 and area.is_in_group("Danger") or recuperation > 9.9 and area.is_in_group("Mortal") and not Global.door_cutscene:
 		if area.is_in_group("Danger"):
 			damage(-1)
 		elif area.is_in_group("Mortal"):

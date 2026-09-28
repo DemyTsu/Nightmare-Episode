@@ -36,8 +36,10 @@ func _process(delta):
 	if UI == true:
 		if Input.is_action_just_pressed("up"):
 			options -= 1
+			$SoundSelectSFX.playing = true
 		if Input.is_action_just_pressed("down"):
 			options += 1
+			$SoundSelectSFX.playing = true
 			
 		options = clamp(options, 0, 3)
 		if VHS > 1: VHS = 0
@@ -61,7 +63,9 @@ func _process(delta):
 			#$Text3.position.y += (5 - $Text3.position.y / 3) * Global.deltal
 			#$Text3.scale = lerp($Text3.scale,Vector2(0.5,0.5),0.15)
 			
-			if Input.is_action_just_pressed("jump"): VHS += 1
+			if Input.is_action_just_pressed("jump"):
+				VHS += 1
+				$SoundSelectedSFX.playing = true
 		elif options == 1:
 			$UI/Text2.modulate = Color(0,0,0)
 			#$Text2.position.y += (5 - $Text2.position.y / 3) * Global.deltal
@@ -79,7 +83,9 @@ func _process(delta):
 			#$Text3.position.y += (5 - $Text3.position.y / 3) * Global.deltal
 			#$Text3.scale = lerp($Text3.scale,Vector2(0.5,0.5),0.15)
 			
-			if Input.is_action_just_pressed("jump"): music += 1
+			if Input.is_action_just_pressed("jump"):
+				music += 1
+				$SoundSelectedSFX.playing = true
 		elif options == 2:
 			$UI/Text2.modulate = Color(0,0,0)
 			#$Text2.position.y += (-5 - $Text2.position.y / 3) * Global.deltal
@@ -97,7 +103,9 @@ func _process(delta):
 			#$Text3.position.y += (5 - $Text3.position.y / 3) * Global.deltal
 			#$Text3.scale = lerp($Text3.scale,Vector2(0.5,0.5),0.15)
 			
-			if Input.is_action_just_pressed("jump"): SFX += 1
+			if Input.is_action_just_pressed("jump"):
+				SFX += 1
+				$SoundSelectedSFX.playing = true
 
 		elif options == 3:
 			$UI/Text2.modulate = Color(0,0,0)
@@ -118,3 +126,4 @@ func _process(delta):
 			
 			if Input.is_action_just_pressed("jump"):
 				$fill/Animation.play("transition")
+				$SoundSelectedSFX.playing = true

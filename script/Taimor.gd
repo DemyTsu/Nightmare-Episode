@@ -34,8 +34,12 @@ func _physics_process(delta):
 	if died == false:
 		if idle == false: velocity.x += direction * 4
 		if idle == true: velocity.x = 0
-		if velocity.x < 0: $AnimatedSprite.flip_h = false
-		if velocity.x > 0: $AnimatedSprite.flip_h = true
+		if velocity.x < 0: 
+			$AnimatedSprite.flip_h = false
+			$Position2D.position.x = 6
+		if velocity.x > 0: 
+			$AnimatedSprite.flip_h = true
+			$Position2D.position.x = -6
 		if idle == false: $AnimatedSprite.play("walk")
 		$CollisionShape2D.disabled = false
 	else:

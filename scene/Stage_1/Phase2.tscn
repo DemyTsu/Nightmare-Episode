@@ -50,3 +50,12 @@ limit_right = 603
 limit_bottom = 7
 
 [node name="Control" parent="." instance=ExtResource( 9 )]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground"]
+margin_left = -40.0
+margin_top = -64.0
+margin_right = 787.0
+margin_bottom = 564.0
+color = Color( 0.658824, 0, 0.12549, 1 )

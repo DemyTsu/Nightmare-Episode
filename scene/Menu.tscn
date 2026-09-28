@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=2]
+[gd_scene load_steps=32 format=2]
 
 [ext_resource path="res://script/Menu.gd" type="Script" id=1]
 [ext_resource path="res://assets/logoIncomplet2.png" type="Texture" id=2]
@@ -14,6 +14,8 @@
 [ext_resource path="res://assets/text2.png" type="Texture" id=12]
 [ext_resource path="res://assets/text3.png" type="Texture" id=13]
 [ext_resource path="res://assets/Stage1/backk6.png" type="Texture" id=14]
+[ext_resource path="res://recourse/SoundUI1SFX.wav" type="AudioStream" id=15]
+[ext_resource path="res://recourse/SoundUI2SFX.wav" type="AudioStream" id=16]
 
 [sub_resource type="Animation" id=6]
 length = 0.001
@@ -805,3 +807,9 @@ texture = ExtResource( 11 )
 [node name="Sprite3" type="Sprite" parent="Node2D/Cloud2/Sprite2/Sprite2/Sprite3"]
 position = Vector2( -128, 1.52588e-05 )
 texture = ExtResource( 11 )
+
+[node name="SoundSelectedSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 15 )
+
+[node name="SoundSelectSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 16 )

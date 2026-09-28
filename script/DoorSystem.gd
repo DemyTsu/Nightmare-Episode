@@ -12,7 +12,7 @@ func _ready():
 	$CanvasLayer/ColorRect/Animation.play("transition_out")
 
 func _input(event):
-	if door_open and Input.is_action_just_pressed("up"): #if door_open and not cutscene and Input.is_action_just_pressed("up"):
+	if door_open and Input.is_action_just_pressed("up") and Global.player_life > 0: #if door_open and not cutscene and Input.is_action_just_pressed("up"):
 		if area_from_door and not is_loading:
 			is_loading = true
 			Global.door_cutscene = true#cutscene
@@ -29,6 +29,7 @@ func _on_Area2D_body_exited(body):
 		door_open = false
 
 func next_phase():
-	Global.door_id = name
-	get_tree().call_deferred("change_scene", area_from_door)
+	if not Global.player_life <= 0:
+		Global.door_id = name
+		get_tree().call_deferred("change_scene", area_from_door)
 	

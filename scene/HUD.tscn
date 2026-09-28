@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://script/HUD.gd" type="Script" id=1]
 [ext_resource path="res://assets/elementHUD1.png" type="Texture" id=2]
@@ -8,6 +8,7 @@
 [ext_resource path="res://assets/elementHUD6.png" type="Texture" id=6]
 [ext_resource path="res://Jersey15-Regular.ttf" type="DynamicFontData" id=7]
 [ext_resource path="res://assets/elementHUD7.png" type="Texture" id=8]
+[ext_resource path="res://assets/elementHUD2.png" type="Texture" id=9]
 
 [sub_resource type="DynamicFont" id=1]
 font_data = ExtResource( 7 )
@@ -38,15 +39,22 @@ margin_right = 12.0
 margin_bottom = 39.0
 texture = ExtResource( 6 )
 
-[node name="Life" type="TextureRect" parent="ColorRect"]
+[node name="Stars" type="TextureRect" parent="ColorRect"]
 margin_left = 82.0
 margin_right = 129.0
 margin_bottom = 16.0
 rect_scale = Vector2( 2, 2 )
+texture = ExtResource( 9 )
+expand = true
+stretch_mode = 2
+
+[node name="Life" type="TextureRect" parent="ColorRect/Stars"]
+margin_right = 47.0
+margin_bottom = 16.0
 texture = ExtResource( 2 )
 stretch_mode = 2
 
-[node name="TextLife" type="TextureRect" parent="ColorRect/Life"]
+[node name="TextLife" type="TextureRect" parent="ColorRect/Stars"]
 margin_left = -17.6667
 margin_top = 1.5
 margin_right = 22.3333

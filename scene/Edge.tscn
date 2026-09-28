@@ -1,12 +1,12 @@
 [gd_scene load_steps=2 format=2]
 
 [sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 1613.5, 299 )
+extents = Vector2( 1613.5, 405 )
 
 [node name="Area2D" type="CanvasLayer"]
 
 [node name="Area" type="Area2D" parent="." groups=["Mortal"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area"]
-position = Vector2( 541.5, 772 )
+position = Vector2( 541.5, 666 )
 shape = SubResource( 1 )
