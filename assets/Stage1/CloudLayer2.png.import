@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/backk4.png-8bd06434639d30fa2758c80759ed9990.stex"
+path="res://.import/CloudLayer2.png-95f60b9def3d51e287cc4697d47aa106.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Stage1/backk4.png"
-dest_files=[ "res://.import/backk4.png-8bd06434639d30fa2758c80759ed9990.stex" ]
+source_file="res://assets/Stage1/CloudLayer2.png"
+dest_files=[ "res://.import/CloudLayer2.png-95f60b9def3d51e287cc4697d47aa106.stex" ]
 
 [params]
 

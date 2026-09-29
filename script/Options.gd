@@ -41,7 +41,8 @@ func _process(delta):
 			options += 1
 			$SoundSelectSFX.playing = true
 			
-		options = clamp(options, 0, 3)
+		if options < 0: options = 3
+		if options > 3: options = 0
 		if VHS > 1: VHS = 0
 		if SFX > 1: SFX = 0
 		if music > 1: music = 0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=2]
+[gd_scene load_steps=37 format=2]
 
 [ext_resource path="res://script/Menu.gd" type="Script" id=1]
 [ext_resource path="res://assets/logoIncomplet2.png" type="Texture" id=2]
@@ -10,12 +10,33 @@
 [ext_resource path="res://assets/Stage1/logoIncomplet4.png" type="Texture" id=8]
 [ext_resource path="res://assets/text1.png" type="Texture" id=9]
 [ext_resource path="res://script/Cloud.gd" type="Script" id=10]
-[ext_resource path="res://assets/Stage1/backk4.png" type="Texture" id=11]
+[ext_resource path="res://assets/Stage1/Clouds.png" type="Texture" id=11]
 [ext_resource path="res://assets/text2.png" type="Texture" id=12]
 [ext_resource path="res://assets/text3.png" type="Texture" id=13]
-[ext_resource path="res://assets/Stage1/backk6.png" type="Texture" id=14]
+[ext_resource path="res://assets/Stage1/CloudLayer2.png" type="Texture" id=14]
 [ext_resource path="res://recourse/SoundUI1SFX.wav" type="AudioStream" id=15]
 [ext_resource path="res://recourse/SoundUI2SFX.wav" type="AudioStream" id=16]
+[ext_resource path="res://assets/GroundSheet.png" type="Texture" id=17]
+
+[sub_resource type="AtlasTexture" id=19]
+atlas = ExtResource( 17 )
+region = Rect2( 0, 0, 128, 128 )
+
+[sub_resource type="AtlasTexture" id=20]
+atlas = ExtResource( 17 )
+region = Rect2( 128, 0, 128, 128 )
+
+[sub_resource type="AtlasTexture" id=21]
+atlas = ExtResource( 17 )
+region = Rect2( 0, 128, 128, 128 )
+
+[sub_resource type="SpriteFrames" id=22]
+animations = [ {
+"frames": [ SubResource( 19 ), SubResource( 20 ), SubResource( 21 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
 
 [sub_resource type="Animation" id=6]
 length = 0.001
@@ -176,7 +197,7 @@ tracks/12/keys = {
 "values": [ true ]
 }
 tracks/13/type = "value"
-tracks/13/path = NodePath("../../ColorRect2:rect_position")
+tracks/13/path = NodePath("../../UI:UI")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/imported = false
@@ -184,11 +205,11 @@ tracks/13/enabled = true
 tracks/13/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
-"update": 0,
-"values": [ Vector2( 356, 254 ) ]
+"update": 1,
+"values": [ false ]
 }
 tracks/14/type = "value"
-tracks/14/path = NodePath("../../ColorRect2:visible")
+tracks/14/path = NodePath("../../Bg:position")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/imported = false
@@ -196,11 +217,11 @@ tracks/14/enabled = true
 tracks/14/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
-"update": 1,
-"values": [ true ]
+"update": 0,
+"values": [ Vector2( -3.096, 156.224 ) ]
 }
 tracks/15/type = "value"
-tracks/15/path = NodePath("../../UI:UI")
+tracks/15/path = NodePath("../..:UI")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/imported = false
@@ -209,39 +230,15 @@ tracks/15/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 1,
-"values": [ false ]
+"values": [ true ]
 }
 tracks/16/type = "value"
-tracks/16/path = NodePath("../../Node2D:position")
+tracks/16/path = NodePath("../..:scene_options")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/imported = false
 tracks/16/enabled = true
 tracks/16/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
-"update": 0,
-"values": [ Vector2( -3.096, 156.224 ) ]
-}
-tracks/17/type = "value"
-tracks/17/path = NodePath("../..:UI")
-tracks/17/interp = 1
-tracks/17/loop_wrap = true
-tracks/17/imported = false
-tracks/17/enabled = true
-tracks/17/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
-"update": 1,
-"values": [ true ]
-}
-tracks/18/type = "value"
-tracks/18/path = NodePath("../..:scene_options")
-tracks/18/interp = 1
-tracks/18/loop_wrap = true
-tracks/18/imported = false
-tracks/18/enabled = true
-tracks/18/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 1,
@@ -337,55 +334,55 @@ tracks/6/keys = {
 "values": [ false, true ]
 }
 tracks/7/type = "value"
-tracks/7/path = NodePath("../../ColorRect2:rect_position")
-tracks/7/interp = 2
+tracks/7/path = NodePath("../../UI:UI")
+tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/imported = false
 tracks/7/enabled = true
 tracks/7/keys = {
-"times": PoolRealArray( 0, 3.65, 4 ),
-"transitions": PoolRealArray( 1, 1, 1 ),
-"update": 0,
-"values": [ Vector2( 356, 254 ), Vector2( 356, 254 ), Vector2( -68.096, 254 ) ]
-}
-tracks/8/type = "value"
-tracks/8/path = NodePath("../../ColorRect2:visible")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/keys = {
-"times": PoolRealArray( 0, 3.45 ),
-"transitions": PoolRealArray( 1, 1 ),
-"update": 1,
-"values": [ false, true ]
-}
-tracks/9/type = "value"
-tracks/9/path = NodePath("../../UI:UI")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/keys = {
 "times": PoolRealArray( 0, 4 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, true ]
 }
+tracks/8/type = "value"
+tracks/8/path = NodePath("../../Bg:position")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 1.35, 4.55 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -3.096, 156.224 ), Vector2( -3.096, 156.224 ), Vector2( 0, -134 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:material:shader_param/progress")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
 tracks/10/type = "value"
-tracks/10/path = NodePath("../../Node2D:position")
-tracks/10/interp = 2
+tracks/10/path = NodePath("../..:UI")
+tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/imported = false
 tracks/10/enabled = true
 tracks/10/keys = {
-"times": PoolRealArray( 0, 1.35, 4.55 ),
-"transitions": PoolRealArray( 1, 1, 1 ),
-"update": 0,
-"values": [ Vector2( -3.096, 156.224 ), Vector2( -3.096, 156.224 ), Vector2( 0.903999, -8.776 ) ]
+"times": PoolRealArray( 0, 4.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
 }
 tracks/11/type = "value"
-tracks/11/path = NodePath(".:material:shader_param/progress")
+tracks/11/path = NodePath("../..:scene_options")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/imported = false
@@ -393,20 +390,8 @@ tracks/11/enabled = true
 tracks/11/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
-"update": 0,
-"values": [ 0.0 ]
-}
-tracks/12/type = "value"
-tracks/12/path = NodePath("../..:UI")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/keys = {
-"times": PoolRealArray( 0, 4.6 ),
-"transitions": PoolRealArray( 1, 1 ),
 "update": 1,
-"values": [ false, true ]
+"values": [ false ]
 }
 
 [sub_resource type="Animation" id=7]
@@ -654,27 +639,93 @@ margin_top = -103.8
 margin_right = 646.024
 margin_bottom = 348.0
 script = ExtResource( 1 )
-UI = true
+
+[node name="Bg" type="Node2D" parent="."]
+position = Vector2( -3.096, 156.224 )
+
+[node name="Cloud" type="Sprite" parent="Bg"]
+position = Vector2( 0.903999, 284.224 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 14 )
+script = ExtResource( 10 )
+scrollx = -11.0
+type = 3
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud"]
+position = Vector2( 128, 0 )
+texture = ExtResource( 14 )
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud/Sprite2"]
+position = Vector2( 128, -7.62939e-06 )
+texture = ExtResource( 14 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud/Sprite2/Sprite2"]
+position = Vector2( -384, 0 )
+texture = ExtResource( 14 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud/Sprite2/Sprite2/Sprite3"]
+position = Vector2( -128, 1.52588e-05 )
+texture = ExtResource( 14 )
+
+[node name="Cloud2" type="Sprite" parent="Bg"]
+position = Vector2( -0.0960007, 328.224 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 11 )
+script = ExtResource( 10 )
+scrollx = -33.0
+type = 3
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud2"]
+position = Vector2( 128, 0 )
+texture = ExtResource( 11 )
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud2/Sprite2"]
+position = Vector2( 128, -7.62939e-06 )
+texture = ExtResource( 11 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud2/Sprite2/Sprite2"]
+position = Vector2( -384, 0 )
+texture = ExtResource( 11 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud2/Sprite2/Sprite2/Sprite3"]
+position = Vector2( -128, 1.52588e-05 )
+texture = ExtResource( 11 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="Bg"]
+position = Vector2( 62, 507 )
+scale = Vector2( 3, 3 )
+frames = SubResource( 22 )
+playing = true
+
+[node name="AnimatedSprite2" type="AnimatedSprite" parent="Bg/AnimatedSprite"]
+position = Vector2( 128, 0 )
+frames = SubResource( 22 )
+playing = true
+
+[node name="AnimatedSprite3" type="AnimatedSprite" parent="Bg/AnimatedSprite/AnimatedSprite2"]
+position = Vector2( 128, 0 )
+frames = SubResource( 22 )
+playing = true
 
 [node name="Logo" type="Node2D" parent="."]
 
 [node name="Line" type="Sprite" parent="Logo"]
-position = Vector2( 410, 116 )
+position = Vector2( -158, 260 )
 scale = Vector2( 3, 3 )
 texture = ExtResource( 8 )
 
 [node name="Night" type="Sprite" parent="Logo"]
-position = Vector2( 410, 116 )
+position = Vector2( -137.096, 260 )
 scale = Vector2( 3, 3 )
 texture = ExtResource( 6 )
 
 [node name="Mare" type="Sprite" parent="Logo"]
-position = Vector2( 410, 116 )
+position = Vector2( 969.904, 260 )
 scale = Vector2( 3, 3 )
 texture = ExtResource( 2 )
 
 [node name="Episode" type="Sprite" parent="Logo"]
-position = Vector2( 410, 116 )
+position = Vector2( 1001, 264 )
 scale = Vector2( 3, 3 )
 texture = ExtResource( 7 )
 
@@ -703,6 +754,8 @@ margin_bottom = 595.0
 color = Color( 0, 0, 0, 1 )
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+offset = Vector2( 0, 188 )
+transform = Transform2D( 1, 0, 0, 1, 0, 188 )
 scroll_limit_begin = Vector2( -384, 0 )
 scroll_limit_end = Vector2( 384, 0 )
 
@@ -711,7 +764,7 @@ margin_left = -28.0
 margin_top = -261.0
 margin_right = 933.0
 margin_bottom = 573.0
-color = Color( 0, 0.470588, 0.972549, 1 )
+color = Color( 0, 0, 0, 1 )
 
 [node name="AnimatedSprite2" type="AnimatedSprite" parent="."]
 visible = false
@@ -727,6 +780,7 @@ script = ExtResource( 4 )
 particules = true
 
 [node name="UI" type="Control" parent="."]
+visible = false
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -749,64 +803,6 @@ texture = ExtResource( 13 )
 modulate = Color( 0, 0, 0, 1 )
 position = Vector2( 1, 30 )
 texture = ExtResource( 9 )
-
-[node name="ColorRect2" type="ColorRect" parent="."]
-margin_left = -68.096
-margin_top = 254.0
-margin_right = 27.9039
-margin_bottom = 343.0
-color = Color( 0, 0.470588, 0.972549, 1 )
-
-[node name="Node2D" type="Node2D" parent="."]
-position = Vector2( 0.903999, -8.776 )
-
-[node name="Cloud" type="Sprite" parent="Node2D"]
-position = Vector2( 0.903999, 284.224 )
-scale = Vector2( 3, 3 )
-texture = ExtResource( 14 )
-script = ExtResource( 10 )
-scrollx = -55.0
-type = 3
-
-[node name="Sprite2" type="Sprite" parent="Node2D/Cloud"]
-position = Vector2( 128, 0 )
-texture = ExtResource( 14 )
-
-[node name="Sprite2" type="Sprite" parent="Node2D/Cloud/Sprite2"]
-position = Vector2( 128, -7.62939e-06 )
-texture = ExtResource( 14 )
-
-[node name="Sprite3" type="Sprite" parent="Node2D/Cloud/Sprite2/Sprite2"]
-position = Vector2( -384, 0 )
-texture = ExtResource( 14 )
-
-[node name="Sprite3" type="Sprite" parent="Node2D/Cloud/Sprite2/Sprite2/Sprite3"]
-position = Vector2( -128, 1.52588e-05 )
-texture = ExtResource( 14 )
-
-[node name="Cloud2" type="Sprite" parent="Node2D"]
-position = Vector2( -0.0960007, 328.224 )
-scale = Vector2( 3, 3 )
-texture = ExtResource( 11 )
-script = ExtResource( 10 )
-scrollx = -75.0
-type = 3
-
-[node name="Sprite2" type="Sprite" parent="Node2D/Cloud2"]
-position = Vector2( 128, 0 )
-texture = ExtResource( 11 )
-
-[node name="Sprite2" type="Sprite" parent="Node2D/Cloud2/Sprite2"]
-position = Vector2( 128, -7.62939e-06 )
-texture = ExtResource( 11 )
-
-[node name="Sprite3" type="Sprite" parent="Node2D/Cloud2/Sprite2/Sprite2"]
-position = Vector2( -384, 0 )
-texture = ExtResource( 11 )
-
-[node name="Sprite3" type="Sprite" parent="Node2D/Cloud2/Sprite2/Sprite2/Sprite3"]
-position = Vector2( -128, 1.52588e-05 )
-texture = ExtResource( 11 )
 
 [node name="SoundSelectedSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 15 )

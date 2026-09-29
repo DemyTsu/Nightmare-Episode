@@ -14,7 +14,8 @@ func _process(delta):
 			options += 1
 			$SoundSelectSFX.playing = true
 			
-		options = clamp(options, 0, 2)
+		if options < 0: options = 2
+		if options > 2: options = 0
 		
 		if options == 0:
 			$UI/Text2.modulate = Color(1,1,1) #principal

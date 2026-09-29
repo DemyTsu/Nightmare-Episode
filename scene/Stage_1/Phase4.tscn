@@ -11,8 +11,8 @@
 [ext_resource path="res://assets/Stage1/backmini1.png" type="Texture" id=9]
 [ext_resource path="res://assets/Stage1/backk1.png" type="Texture" id=10]
 [ext_resource path="res://assets/Stage1/backk2.png" type="Texture" id=11]
-[ext_resource path="res://assets/Stage1/backk4.png" type="Texture" id=12]
-[ext_resource path="res://assets/Stage1/backk6.png" type="Texture" id=13]
+[ext_resource path="res://assets/Stage1/Clouds.png" type="Texture" id=12]
+[ext_resource path="res://assets/Stage1/CloudLayer2.png" type="Texture" id=13]
 [ext_resource path="res://scene/HUD.tscn" type="PackedScene" id=14]
 [ext_resource path="res://recourse/tileset1decoration.tres" type="TileSet" id=15]
 
