@@ -38,7 +38,7 @@ tile_data = PoolIntArray( 196617, 0, 196608, 196618, 0, 196610, 196622, 0, 19660
 tile_set = ExtResource( 8 )
 cell_size = Vector2( 16, 16 )
 format = 1
-tile_data = PoolIntArray( 131082, 0, 0, 196614, 0, 0, 458763, 0, 0 )
+tile_data = PoolIntArray( 131081, 1, 0, 458763, 0, 0 )
 script = ExtResource( 7 )
 
 [node name="Door" parent="." instance=ExtResource( 4 )]

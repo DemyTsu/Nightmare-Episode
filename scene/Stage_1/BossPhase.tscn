@@ -316,7 +316,8 @@ editor_draw_limits = true
 motion_mirroring = Vector2( 128, 0 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Sky"]
-position = Vector2( -1, 49 )
+position = Vector2( -1, 27.5 )
+scale = Vector2( 1, 0.832031 )
 texture = ExtResource( 9 )
 
 [node name="Sprite2" type="Sprite" parent="ParallaxBackground/Sky/Sprite"]

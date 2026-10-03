@@ -2,16 +2,28 @@
 
 [ext_resource path="res://script/HUD.gd" type="Script" id=1]
 [ext_resource path="res://assets/elementHUD1.png" type="Texture" id=2]
-[ext_resource path="res://assets/elementHUD3.png" type="Texture" id=3]
 [ext_resource path="res://assets/elementHUD4.png" type="Texture" id=4]
 [ext_resource path="res://assets/elementHUD5.png" type="Texture" id=5]
-[ext_resource path="res://assets/elementHUD6.png" type="Texture" id=6]
-[ext_resource path="res://Jersey15-Regular.ttf" type="DynamicFontData" id=7]
-[ext_resource path="res://assets/elementHUD7.png" type="Texture" id=8]
 [ext_resource path="res://assets/elementHUD2.png" type="Texture" id=9]
 
+[sub_resource type="DynamicFontData" id=27]
+font_path = "res://recourse/DreamGrafy.ttf"
+
+[sub_resource type="DynamicFont" id=2]
+extra_spacing_char = -1
+font_data = SubResource( 27 )
+
+[sub_resource type="DynamicFont" id=3]
+extra_spacing_char = -1
+font_data = SubResource( 27 )
+
+[sub_resource type="DynamicFont" id=4]
+extra_spacing_char = -1
+font_data = SubResource( 27 )
+
 [sub_resource type="DynamicFont" id=1]
-font_data = ExtResource( 7 )
+extra_spacing_char = -1
+font_data = SubResource( 27 )
 
 [node name="Control" type="CanvasLayer"]
 script = ExtResource( 1 )
@@ -22,9 +34,10 @@ margin_bottom = 37.0
 color = Color( 0, 0, 0, 1 )
 
 [node name="Power" type="TextureProgress" parent="ColorRect"]
-margin_left = 243.0
-margin_right = 307.0
-margin_bottom = 16.0
+margin_left = 234.0
+margin_top = 2.0
+margin_right = 298.0
+margin_bottom = 18.0
 rect_scale = Vector2( 2, 2 )
 max_value = 3.0
 step = 0.05
@@ -32,16 +45,18 @@ value = 1.0
 texture_under = ExtResource( 4 )
 texture_progress = ExtResource( 5 )
 
-[node name="TextPower" type="TextureRect" parent="ColorRect/Power"]
-margin_left = -28.0
-margin_top = -1.0
-margin_right = 12.0
-margin_bottom = 39.0
-texture = ExtResource( 6 )
+[node name="TextPower" type="Label" parent="ColorRect/Power"]
+margin_left = -32.0
+margin_top = 0.5
+margin_right = 8.0
+margin_bottom = 40.5
+custom_fonts/font = SubResource( 2 )
+text = "Power"
+align = 3
 
 [node name="Stars" type="TextureRect" parent="ColorRect"]
-margin_left = 82.0
-margin_right = 129.0
+margin_left = 74.0
+margin_right = 121.0
 margin_bottom = 16.0
 rect_scale = Vector2( 2, 2 )
 texture = ExtResource( 9 )
@@ -54,27 +69,27 @@ margin_bottom = 16.0
 texture = ExtResource( 2 )
 stretch_mode = 2
 
-[node name="TextLife" type="TextureRect" parent="ColorRect/Stars"]
-margin_left = -17.6667
-margin_top = 1.5
-margin_right = 22.3333
-margin_bottom = 41.5
-texture = ExtResource( 3 )
+[node name="TextLife" type="Label" parent="ColorRect/Stars"]
+margin_left = -31.5
+margin_top = 2.0
+margin_right = 8.5
+margin_bottom = 42.0
+custom_fonts/font = SubResource( 3 )
+text = "Health"
 
-[node name="Karma" type="TextureRect" parent="ColorRect"]
-margin_left = 379.0
-margin_top = -2.0
-margin_right = 411.0
-margin_bottom = 14.0
+[node name="Karma" type="Label" parent="ColorRect"]
+margin_left = 365.0
+margin_top = 3.0
+margin_right = 398.0
+margin_bottom = 19.0
 rect_scale = Vector2( 2, 2 )
-texture = ExtResource( 8 )
+custom_fonts/font = SubResource( 4 )
+text = "Karma"
 
 [node name="Label" type="Label" parent="ColorRect/Karma"]
-margin_left = 31.0
-margin_top = 5.0
-margin_right = 71.0
-margin_bottom = 22.0
-rect_scale = Vector2( 0.6, 0.6 )
+margin_left = 29.5
+margin_right = 73.5
+margin_bottom = 26.0
 custom_fonts/font = SubResource( 1 )
 text = "000000"
 clip_text = true

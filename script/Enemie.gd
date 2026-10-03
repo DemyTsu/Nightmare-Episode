@@ -27,23 +27,11 @@ func _physics_process(delta):
 	else:
 		snap_select = Vector2.ZERO
 	
-	if not is_on_floor():
-		velocity.y += 10 * Global.deltal
-	#elif not died and is_on_floor():
-		#if is_on_wall():
-		#	velocity.y = -120
-		#velocity.y = 1
+	if not is_on_floor(): velocity.y += 10 * Global.deltal
 	
-	#if wall_detector.is_colliding():
-		#direction *= -1
-		#wall_detector.scale.x *= -1
-	
-	#if direction == 1:
-		#$AnimatedSprite.flip_h = true
-	#elif direction == -1:
-		#$AnimatedSprite.flip_h = false
 	if not died and follow: velocity.x += direction * speed
-	velocity.x *= 0.87
+	velocity.x = clamp(velocity.x, -77, 77)
+	if is_on_floor(): velocity.x *= 0.87
 	
 	if velocity.x > 0:$AnimatedSprite.flip_h = false
 	if velocity.x < 0:$AnimatedSprite.flip_h = true
@@ -75,7 +63,7 @@ func _physics_process(delta):
 		impact = 0
 	
 	velocity = move_and_slide_with_snap(velocity, snap_select, Vector2.UP, true, 4, deg2rad(45))
-	
+	#deg3rad(45)
 
 func _on_Area2D_area_entered(area):
 	if area.is_in_group("Bullet") and not died:

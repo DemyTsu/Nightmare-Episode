@@ -1,20 +1,13 @@
-[gd_scene load_steps=34 format=2]
+[gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://assets/Stage1/CloudLayer2.png" type="Texture" id=1]
 [ext_resource path="res://assets/Stage1/Clouds.png" type="Texture" id=2]
 [ext_resource path="res://script/Cloud.gd" type="Script" id=3]
 [ext_resource path="res://script/Options.gd" type="Script" id=4]
-[ext_resource path="res://assets/text4.png" type="Texture" id=5]
-[ext_resource path="res://assets/text9.png" type="Texture" id=6]
-[ext_resource path="res://assets/text7.png" type="Texture" id=7]
-[ext_resource path="res://assets/text8.png" type="Texture" id=8]
-[ext_resource path="res://assets/text6.png" type="Texture" id=9]
-[ext_resource path="res://assets/text5.png" type="Texture" id=10]
-[ext_resource path="res://assets/text10.png" type="Texture" id=11]
+[ext_resource path="res://recourse/DreamGrafy.ttf" type="DynamicFontData" id=5]
 [ext_resource path="res://recourse/SoundUI1SFX.wav" type="AudioStream" id=12]
 [ext_resource path="res://recourse/SoundUI2SFX.wav" type="AudioStream" id=13]
 [ext_resource path="res://assets/GroundSheet.png" type="Texture" id=14]
-[ext_resource path="res://assets/text3.png" type="Texture" id=15]
 
 [sub_resource type="AtlasTexture" id=19]
 atlas = ExtResource( 14 )
@@ -36,70 +29,25 @@ animations = [ {
 "speed": 5.0
 } ]
 
-[sub_resource type="AtlasTexture" id=10]
-atlas = ExtResource( 10 )
-region = Rect2( 0, 0, 32, 16 )
+[sub_resource type="DynamicFont" id=24]
+extra_spacing_char = -1
+font_data = ExtResource( 5 )
 
-[sub_resource type="AtlasTexture" id=1]
-atlas = ExtResource( 5 )
-region = Rect2( 0, 0, 32, 16 )
+[sub_resource type="DynamicFont" id=25]
+extra_spacing_char = -1
+font_data = ExtResource( 5 )
 
-[sub_resource type="SpriteFrames" id=3]
-animations = [ {
-"frames": [ SubResource( 10 ) ],
-"loop": true,
-"name": "false",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 1 ) ],
-"loop": true,
-"name": "true",
-"speed": 5.0
-} ]
+[sub_resource type="DynamicFont" id=26]
+extra_spacing_char = -1
+font_data = ExtResource( 5 )
 
-[sub_resource type="AtlasTexture" id=11]
-atlas = ExtResource( 7 )
-region = Rect2( 0, 0, 32, 16 )
+[sub_resource type="DynamicFont" id=27]
+font_data = ExtResource( 5 )
 
-[sub_resource type="AtlasTexture" id=4]
-atlas = ExtResource( 9 )
-region = Rect2( 0, 0, 32, 16 )
+[sub_resource type="DynamicFont" id=28]
+font_data = ExtResource( 5 )
 
-[sub_resource type="SpriteFrames" id=6]
-animations = [ {
-"frames": [ SubResource( 11 ) ],
-"loop": true,
-"name": "false",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 4 ) ],
-"loop": true,
-"name": "true",
-"speed": 5.0
-} ]
-
-[sub_resource type="AtlasTexture" id=8]
-atlas = ExtResource( 6 )
-region = Rect2( 0, 0, 32, 16 )
-
-[sub_resource type="AtlasTexture" id=12]
-atlas = ExtResource( 8 )
-region = Rect2( 0, 0, 32, 16 )
-
-[sub_resource type="SpriteFrames" id=9]
-animations = [ {
-"frames": [ SubResource( 8 ) ],
-"loop": true,
-"name": "false",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 12 ) ],
-"loop": true,
-"name": "true",
-"speed": 5.0
-} ]
-
-[sub_resource type="Shader" id=13]
+[sub_resource type="Shader" id=23]
 code = "shader_type canvas_item;
 
 	uniform float screen_width = 1920;
@@ -130,12 +78,12 @@ code = "shader_type canvas_item;
 	}"
 
 [sub_resource type="ShaderMaterial" id=14]
-shader = SubResource( 13 )
+shader = SubResource( 23 )
 shader_param/screen_width = 1920.0
 shader_param/screen_height = 1080.0
 shader_param/center = Vector2( 0.5, 0.5 )
 shader_param/player = Vector2( 0.5, 0.5 )
-shader_param/progress = 0.0
+shader_param/progress = 1.0
 shader_param/pixel_size = 16.0
 shader_param/circle_size = 1.5
 shader_param/curtains = 1.0
@@ -182,6 +130,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id=16]
 resource_name = "transition"
+length = 0.2
 tracks/0/type = "value"
 tracks/0/path = NodePath(".:material:shader_param/progress")
 tracks/0/interp = 1
@@ -189,10 +138,10 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 0,
-"values": [ 0.0, 1.0 ]
+"values": [ 1.0, 1.0 ]
 }
 tracks/1/type = "value"
 tracks/1/path = NodePath("..:UI")
@@ -201,7 +150,7 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, false ]
@@ -213,7 +162,7 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, true ]
@@ -228,9 +177,9 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
-"update": 0,
+"update": 2,
 "values": [ 1.0, 0.0 ]
 }
 tracks/1/type = "value"
@@ -240,7 +189,7 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, true ]
@@ -252,7 +201,7 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, false ]
@@ -262,6 +211,7 @@ tracks/2/keys = {
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 4 )
+UI = true
 
 [node name="ColorRect" type="ColorRect" parent="."]
 margin_left = -28.0
@@ -274,11 +224,11 @@ color = Color( 0, 0.470588, 0.972549, 1 )
 position = Vector2( -6, -175 )
 
 [node name="Cloud" type="Sprite" parent="Bg"]
-position = Vector2( 0.903999, 284.224 )
+position = Vector2( 135.904, 309.224 )
 scale = Vector2( 3, 3 )
 texture = ExtResource( 1 )
 script = ExtResource( 3 )
-scrollx = -11.0
+scrollx = -22.0
 type = 3
 
 [node name="Sprite2" type="Sprite" parent="Bg/Cloud"]
@@ -342,35 +292,47 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = 10.0
+margin_left = -52.0
 margin_top = -439.0
-margin_right = 10.0
+margin_right = -52.0
 margin_bottom = 139.264
 rect_scale = Vector2( 3, 3 )
 
-[node name="Text2" type="AnimatedSprite" parent="UI"]
-frames = SubResource( 3 )
-animation = "false"
+[node name="Text2" type="Label" parent="UI"]
+custom_fonts/font = SubResource( 24 )
+text = "VHS $"
 
-[node name="Text3" type="AnimatedSprite" parent="UI"]
-position = Vector2( 0, 15 )
-frames = SubResource( 6 )
-animation = "false"
+[node name="Text3" type="Label" parent="UI"]
+margin_top = 10.6667
+margin_right = 39.0
+margin_bottom = 23.6667
+custom_fonts/font = SubResource( 25 )
+text = "Music $"
 
-[node name="Text1" type="AnimatedSprite" parent="UI"]
-position = Vector2( -0.441338, 30.0133 )
-frames = SubResource( 9 )
-animation = "false"
+[node name="Text1" type="Label" parent="UI"]
+margin_top = 22.6667
+margin_right = 35.0
+margin_bottom = 35.6667
+custom_fonts/font = SubResource( 26 )
+text = "SFX $"
 
-[node name="Text4" type="Sprite" parent="UI"]
-position = Vector2( 0.333328, 44.6667 )
-texture = ExtResource( 11 )
+[node name="Text4" type="Label" parent="UI"]
+margin_top = 37.3333
+margin_right = 27.0
+margin_bottom = 50.3333
+custom_fonts/font = SubResource( 27 )
+text = "Menu"
 
-[node name="Text5" type="Sprite" parent="UI"]
-position = Vector2( -1.96798, -17.6667 )
-texture = ExtResource( 15 )
+[node name="Text5" type="Label" parent="UI"]
+margin_left = -6.33334
+margin_top = -16.3333
+margin_right = 41.6667
+margin_bottom = -3.33333
+custom_fonts/font = SubResource( 28 )
+text = "OPTIONS"
 
 [node name="fill" type="ColorRect" parent="."]
+visible = false
 material = SubResource( 14 )
 margin_right = 771.0
 margin_bottom = 520.0

@@ -12,26 +12,26 @@ func _process(delta):
 	if scene_options:
 		get_tree().change_scene("res://scene/Menu.tscn")
 	
-	if VHS < 1:
+	if Global.options_vhs < 1:#if VHS < 1:
 		Global.VHS = true
-		$UI/Text2.play("true")
-	if VHS > 0:
+		$UI/Text2.text = "VHS $"
+	if Global.options_vhs > 0:#VHS > 0:
 		Global.VHS = false
-		$UI/Text2.play("false")
+		$UI/Text2.text = "VHS %"
 	
-	if SFX < 1:
+	if Global.options_sfx < 1:#SFX < 1:
 		Global.SFX = true
-		$UI/Text1.play("true")
-	if SFX > 0:
+		$UI/Text1.text = "SFX $"
+	if Global.options_sfx > 0:#SFX > 0:
 		Global.SFX = false
-		$UI/Text1.play("false")
+		$UI/Text1.text = "SFX %"
 	
-	if music < 1:
+	if Global.options_mute < 1:#music < 1:
 		Global.mute = true
-		$UI/Text3.play("true")
-	if music > 0:
+		$UI/Text3.text = "Music $"
+	if Global.options_mute > 0:#music > 0:
 		Global.mute = false
-		$UI/Text3.play("false")
+		$UI/Text3.text = "Music %"
 	
 	if UI == true:
 		if Input.is_action_just_pressed("up"):
@@ -43,9 +43,9 @@ func _process(delta):
 			
 		if options < 0: options = 3
 		if options > 3: options = 0
-		if VHS > 1: VHS = 0
-		if SFX > 1: SFX = 0
-		if music > 1: music = 0
+		#if VHS > 1: VHS = 0
+		#if SFX > 1: SFX = 0
+		#if music > 1: music = 0
 		 
 		if options == 0:
 			$UI/Text2.modulate = Color(1,1,1) #principal
@@ -65,7 +65,7 @@ func _process(delta):
 			#$Text3.scale = lerp($Text3.scale,Vector2(0.5,0.5),0.15)
 			
 			if Input.is_action_just_pressed("jump"):
-				VHS += 1
+				Global.options_vhs += 1#VHS += 1
 				$SoundSelectedSFX.playing = true
 		elif options == 1:
 			$UI/Text2.modulate = Color(0,0,0)
@@ -85,7 +85,7 @@ func _process(delta):
 			#$Text3.scale = lerp($Text3.scale,Vector2(0.5,0.5),0.15)
 			
 			if Input.is_action_just_pressed("jump"):
-				music += 1
+				Global.options_mute += 1#music += 1
 				$SoundSelectedSFX.playing = true
 		elif options == 2:
 			$UI/Text2.modulate = Color(0,0,0)
@@ -105,7 +105,7 @@ func _process(delta):
 			#$Text3.scale = lerp($Text3.scale,Vector2(0.5,0.5),0.15)
 			
 			if Input.is_action_just_pressed("jump"):
-				SFX += 1
+				Global.options_sfx += 1#SFX += 1
 				$SoundSelectedSFX.playing = true
 
 		elif options == 3:

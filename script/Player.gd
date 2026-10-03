@@ -23,6 +23,7 @@ var ground
 var power = 3
 var recuperation = 10
 var died = false
+var slope_detect
 #---------------------
 const bullet = preload("res://scene/Bullet.tscn")
 #----------------------
@@ -62,7 +63,7 @@ func _physics_process(delta):
 				$Position2D.position.x *= -1
 		
 		if key_right or key_left:
-			speed_x += 0.4 #* delta
+			speed_x += 0.3 #* delta
 		else:
 			speed_x -= 0.5 #* delta
 	
@@ -79,7 +80,7 @@ func _physics_process(delta):
 		$AnimatedSprite.flip_h = true
 		$Position2D.position.x = 9
 	
-	if is_on_floor(): velocity.x *= 0.87
+	if is_on_floor(): velocity.x *= 0.89
 	#--------LIMIT VELOCITY.X--------------
 	if velocity.x > 108: velocity.x = 108 #95
 	if velocity.x < -108: velocity.x = -108
@@ -116,14 +117,22 @@ func _physics_process(delta):
 	#-----------SLOPE WALL----------------
 	if is_on_floor():
 		snap_select = Vector2.DOWN * 16
-		var gronormal := get_floor_normal()
 		
-		if not gronormal.x == 0:
-			ground = false
+		#27º e 45º
+		if get_floor_normal().x == 0:
+			slope_detect = false
 		else:
-			ground = true
+			slope_detect = true
+		
+		if get_floor_normal().x <= 45:
+			if $AnimatedSprite.flip_h == true: ground = -1
+			if $AnimatedSprite.flip_h == false: ground = 1
+		if get_floor_normal().x > 45:
+			if $AnimatedSprite.flip_h == true: ground = -2
+			if $AnimatedSprite.flip_h == false: ground = 2
 	else:
 		snap_select = Vector2.ZERO
+		
 	#---------EXPORT--------------------
 	
 	#---------ROUND POS----------------
@@ -142,12 +151,17 @@ func animation():
 				if shoot == 0:
 					if abs(round(velocity.x)) > 0:
 						$AnimatedSprite.play("walk")
-						$AnimatedSprite.speed_scale = abs(round(velocity.x)) * 0.05#0.03
+						$AnimatedSprite.speed_scale = abs(round(velocity.x)) * 0.045#0.03
 					else:
-						if ground:
-							$AnimatedSprite.play("idle")
+						if slope_detect:
+							$AnimatedSprite.play("idle_angulos")
+							if ground == -1: $AnimatedSprite.frame = 0
+							elif ground == 1: $AnimatedSprite.frame = 1
+							elif ground == -2: $AnimatedSprite.frame = 2
+							elif ground == 2: $AnimatedSprite.frame = 3
+							$AnimatedSprite.stop()
 						else:
-							$AnimatedSprite.play("jump")
+							$AnimatedSprite.play("idle")
 				else:
 					$AnimatedSprite.play("attack")
 					$AnimatedSprite.frame = round(shoot)

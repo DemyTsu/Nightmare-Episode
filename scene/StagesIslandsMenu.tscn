@@ -1,0 +1,307 @@
+[gd_scene load_steps=14 format=2]
+
+[ext_resource path="res://script/Cloud.gd" type="Script" id=1]
+[ext_resource path="res://assets/IslandPlains.png" type="Texture" id=2]
+[ext_resource path="res://assets/Stage1/CloudLayer2.png" type="Texture" id=3]
+[ext_resource path="res://assets/Stage1/Clouds.png" type="Texture" id=4]
+[ext_resource path="res://assets/Stage1/backk5.png" type="Texture" id=5]
+[ext_resource path="res://script/StartStage.gd" type="Script" id=6]
+
+[sub_resource type="Animation" id=1]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 194, 193 ) ]
+}
+
+[sub_resource type="Animation" id=2]
+resource_name = "anim"
+length = 2.5
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 194, 224 ), Vector2( 194, 193 ), Vector2( 194, 224 ) ]
+}
+
+[sub_resource type="Shader" id=13]
+code = "shader_type canvas_item;
+
+	uniform float screen_width = 1920;
+	uniform float screen_height = 1080;
+	uniform vec2 center = vec2(0.5f);
+	uniform vec2 player = vec2(0.5f);
+
+	uniform float progress : hint_range(0,1);
+	uniform float pixel_size = 15;
+	uniform float circle_size : hint_range(0,2) = 1.5f;
+	uniform float curtains : hint_range(0,1) = 1;
+
+	uniform int type : hint_range(0,4) = 0;
+
+	void fragment() {
+		//Tipo Diamante Pixel
+		if (type == 0) {
+			float xFraction = fract(FRAGCOORD.x / pixel_size);
+			float yFraction = fract(FRAGCOORD.y / pixel_size);
+			
+			float xDistance = abs(xFraction - 0.5);
+			float yDistance = abs(yFraction - 0.5);
+
+			if (xDistance + yDistance + UV.x + UV.y > progress * 4.0) {
+				discard;
+			}
+		}
+	}"
+
+[sub_resource type="ShaderMaterial" id=14]
+shader = SubResource( 13 )
+shader_param/screen_width = 1920.0
+shader_param/screen_height = 1080.0
+shader_param/center = Vector2( 0.5, 0.5 )
+shader_param/player = Vector2( 0.5, 0.5 )
+shader_param/progress = 1.0
+shader_param/pixel_size = 16.0
+shader_param/circle_size = 1.5
+shader_param/curtains = 1.0
+shader_param/type = 0
+
+[sub_resource type="Animation" id=15]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:material:shader_param/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 1.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("..:scene_options")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("..:UI")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("..:scene_stage")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+
+[sub_resource type="Animation" id=16]
+resource_name = "transition"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:material:shader_param/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 1.0, 1.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("..:UI")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("..:scene_stage")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+
+[sub_resource type="Animation" id=17]
+resource_name = "transition_out"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:material:shader_param/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 2,
+"values": [ 1.0, 0.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("..:UI")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("..:scene_stage")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, false ]
+}
+
+[node name="Control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 6 )
+scene = "res://scene/Stage_1/Phase1.tscn"
+scene_stage = true
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+margin_left = -269.0
+margin_top = -68.0
+margin_right = 538.0
+margin_bottom = 188.0
+rect_scale = Vector2( 3, 3 )
+texture = ExtResource( 5 )
+expand = true
+
+[node name="Bg" type="Node2D" parent="."]
+position = Vector2( -6, -68 )
+
+[node name="Cloud" type="Sprite" parent="Bg"]
+position = Vector2( 2, 284 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 3 )
+script = ExtResource( 1 )
+scrollx = -22.0
+type = 3
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud"]
+position = Vector2( 128, 0 )
+texture = ExtResource( 3 )
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud/Sprite2"]
+position = Vector2( 128, -7.62939e-06 )
+texture = ExtResource( 3 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud/Sprite2/Sprite2"]
+position = Vector2( -384, 0 )
+texture = ExtResource( 3 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud/Sprite2/Sprite2/Sprite3"]
+position = Vector2( -128, 1.52588e-05 )
+texture = ExtResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Bg"]
+margin_left = 194.0
+margin_top = 227.874
+margin_right = 322.0
+margin_bottom = 355.876
+rect_scale = Vector2( 3, 3 )
+texture = ExtResource( 2 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Bg/TextureRect"]
+autoplay = "anim"
+reset_on_save = false
+playback_speed = 0.3
+anims/RESET = SubResource( 1 )
+anims/anim = SubResource( 2 )
+
+[node name="Cloud2" type="Sprite" parent="Bg"]
+position = Vector2( 0.903999, 328.224 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 4 )
+script = ExtResource( 1 )
+scrollx = -33.0
+type = 3
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud2"]
+position = Vector2( 128, 0 )
+texture = ExtResource( 4 )
+
+[node name="Sprite2" type="Sprite" parent="Bg/Cloud2/Sprite2"]
+position = Vector2( 128, -7.62939e-06 )
+texture = ExtResource( 4 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud2/Sprite2/Sprite2"]
+position = Vector2( -384, 0 )
+texture = ExtResource( 4 )
+
+[node name="Sprite3" type="Sprite" parent="Bg/Cloud2/Sprite2/Sprite2/Sprite3"]
+position = Vector2( -128, 1.52588e-05 )
+texture = ExtResource( 4 )
+
+[node name="fill" type="ColorRect" parent="."]
+material = SubResource( 14 )
+margin_right = 771.0
+margin_bottom = 520.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="Animation" type="AnimationPlayer" parent="fill"]
+autoplay = "transition_out"
+reset_on_save = false
+anims/RESET = SubResource( 15 )
+anims/transition = SubResource( 16 )
+anims/transition_out = SubResource( 17 )

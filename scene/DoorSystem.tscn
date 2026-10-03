@@ -50,6 +50,7 @@ shader_param/type = 0
 
 [sub_resource type="Animation" id=5]
 resource_name = "Front"
+length = 0.2
 tracks/0/type = "value"
 tracks/0/path = NodePath(".:material:shader_param/progress")
 tracks/0/interp = 1
@@ -57,10 +58,10 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 0,
-"values": [ 0.0, 1.0 ]
+"values": [ 1.0, 1.0 ]
 }
 tracks/1/type = "method"
 tracks/1/path = NodePath("../..")
@@ -69,7 +70,7 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 1 ),
+"times": PoolRealArray( 0.2 ),
 "transitions": PoolRealArray( 1 ),
 "values": [ {
 "args": [  ],
@@ -83,7 +84,7 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0, 1 ),
+"times": PoolRealArray( 0, 0.2 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ true, true ]
@@ -132,6 +133,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id=7]
 resource_name = "transition_out"
+length = 0.2
 step = 0.05
 tracks/0/type = "value"
 tracks/0/path = NodePath(".:material:shader_param/progress")
@@ -140,10 +142,10 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0.000101563, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
-"update": 0,
-"values": [ 1.0, 0.0 ]
+"times": PoolRealArray( 0, 0.000101563, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 2,
+"values": [ 1.0, 1.0, 0.0 ]
 }
 tracks/1/type = "value"
 tracks/1/path = NodePath("../..:cutscene")
@@ -152,7 +154,7 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 0.9, 1 ),
+"times": PoolRealArray( 0, 0.15, 0.2 ),
 "transitions": PoolRealArray( 1, 1, 1 ),
 "update": 0,
 "values": [ true, true, false ]

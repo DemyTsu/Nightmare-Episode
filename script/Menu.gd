@@ -2,10 +2,12 @@ extends Control
 
 var options = 0
 export var scene_options = false
+export var stageview = false
 export var UI = false
 
 func _process(delta):
 	if scene_options: get_tree().change_scene("res://scene/Options.tscn")
+	if stageview: get_tree().change_scene("res://scene/StagesIslandsMenu.tscn")
 	if UI == true:
 		if Input.is_action_just_pressed("up"):
 			options -= 1
@@ -31,7 +33,7 @@ func _process(delta):
 			#$UI/Text1.scale = lerp($Text1.scale,Vector2(0.5,0.5),0.15)
 			
 			if Input.is_action_just_pressed("jump"):
-				get_tree().change_scene("res://scene/Stage_1/Phase1.tscn")
+				$AnimationPlayer.play("transition(stage)")
 				$SoundSelectedSFX.playing = true
 		elif options == 1:
 			$UI/Text2.modulate = Color(0,0,0)

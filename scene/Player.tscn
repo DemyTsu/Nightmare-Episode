@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=2]
+[gd_scene load_steps=36 format=2]
 
 [ext_resource path="res://recourse/JumpSFX.wav" type="AudioStream" id=1]
 [ext_resource path="res://script/Player.gd" type="Script" id=2]
@@ -6,10 +6,6 @@
 [ext_resource path="res://recourse/AttackSFX.wav" type="AudioStream" id=4]
 [ext_resource path="res://recourse/DamageSFX.wav" type="AudioStream" id=5]
 [ext_resource path="res://recourse/DiedSFX.wav" type="AudioStream" id=6]
-
-[sub_resource type="RectangleShape2D" id=1]
-custom_solver_bias = 0.714
-extents = Vector2( 6, 6 )
 
 [sub_resource type="AtlasTexture" id=11]
 atlas = ExtResource( 3 )
@@ -27,6 +23,26 @@ region = Rect2( 32, 48, 16, 16 )
 atlas = ExtResource( 3 )
 region = Rect2( 16, 64, 16, 16 )
 
+[sub_resource type="AtlasTexture" id=34]
+atlas = ExtResource( 3 )
+region = Rect2( 32, 64, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=35]
+atlas = ExtResource( 3 )
+region = Rect2( 48, 64, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=36]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 80, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=37]
+atlas = ExtResource( 3 )
+region = Rect2( 16, 80, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=38]
+atlas = ExtResource( 3 )
+region = Rect2( 32, 80, 16, 16 )
+
 [sub_resource type="AtlasTexture" id=30]
 atlas = ExtResource( 3 )
 region = Rect2( 0, 48, 16, 16 )
@@ -42,6 +58,22 @@ region = Rect2( 0, 0, 16, 16 )
 [sub_resource type="AtlasTexture" id=15]
 atlas = ExtResource( 3 )
 region = Rect2( 16, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=39]
+atlas = ExtResource( 3 )
+region = Rect2( 48, 80, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=40]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 96, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=41]
+atlas = ExtResource( 3 )
+region = Rect2( 16, 96, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=42]
+atlas = ExtResource( 3 )
+region = Rect2( 32, 96, 16, 16 )
 
 [sub_resource type="AtlasTexture" id=16]
 atlas = ExtResource( 3 )
@@ -90,7 +122,7 @@ animations = [ {
 "name": "attack",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 33 ) ],
+"frames": [ SubResource( 33 ), SubResource( 34 ), SubResource( 35 ), SubResource( 36 ), SubResource( 37 ), SubResource( 38 ) ],
 "loop": true,
 "name": "died",
 "speed": 5.0
@@ -103,6 +135,11 @@ animations = [ {
 "frames": [ SubResource( 10 ), SubResource( 15 ) ],
 "loop": true,
 "name": "idle",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 39 ), SubResource( 40 ), SubResource( 41 ), SubResource( 42 ) ],
+"loop": true,
+"name": "idle_angulos",
 "speed": 5.0
 }, {
 "frames": [ SubResource( 16 ), SubResource( 17 ) ],
@@ -123,16 +160,12 @@ extents = Vector2( 6, 6.5 )
 collision_mask = 34
 script = ExtResource( 2 )
 
-[node name="CollisionShape2DP" type="CollisionShape2D" parent="."]
-position = Vector2( 0, 1 )
-shape = SubResource( 1 )
-
 [node name="Position2D" type="Position2D" parent="."]
 position = Vector2( -9, 2 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
 frames = SubResource( 6 )
-animation = "died"
+animation = "idle_angulos"
 speed_scale = 0.1
 playing = true
 
@@ -145,6 +178,10 @@ collision_mask = 254
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2( 0, 1.5 )
 shape = SubResource( 32 )
+
+[node name="CollisionShape2DP" type="CollisionPolygon2D" parent="."]
+position = Vector2( 0, 1 )
+polygon = PoolVector2Array( -6, 4, 0, 7, 6, 4, 6, -6, -6, -6 )
 
 [node name="AttackSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 4 )
