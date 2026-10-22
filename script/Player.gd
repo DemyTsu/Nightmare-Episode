@@ -2,10 +2,6 @@ extends KinematicBody2D
 #----------------------
 var velocity = Vector2.ZERO
 #----------------------
-#export var speed_x = 0#19#14
-#export var gravity_y = 11
-#export var move = true
-
 #export var right_limit_x = 1297
 #export var left_limit_x = 0
 #export var bottom_limit_y = 7
@@ -13,46 +9,58 @@ var velocity = Vector2.ZERO
 export var move = true
 #----------------------
 var heart_stars : int = 3
-var speed_x = 0#19#14
-var gravity_y = 11 * 60
+var speed_x = 0#10
+var gravity_y = 12 * 60#11 * 60
 var jump_force = 0
-var shoot = 0
+var shooter = 0
 var change
 var snap_select = Vector2.DOWN * 16
 var ground
 var power = 3
 var recuperation = 10
-var died = false
+var dead = false
 var slope_detect
+var limit_speed = 28#28
+var limit_velocityx : int = 100
 #---------------------
 const bullet = preload("res://scene/Bullet.tscn")
 #----------------------
+export var jump = false
+onready var anim : AnimatedSprite = $AnimatedSprite
+
+func _ready():
+	$AnimatedSprite.visible = true
+
 func _physics_process(delta):
 	#------------FUNCTIONS----------
-	animation()
-	damaged(0.02)
-	if died:
-		$CollisionShape2DP.disabled = true
+	if move: animation()
+	damaged()
+	
+	if dead:
+		if not jump: $CollisionShape2DP.disabled = true
 	else:
 		$CollisionShape2DP.disabled = false
+	
+	if jump: velocity.y = -110
 	#Global.player_life = heart_stars
 	#-------------RECUPERATION------
 	recuperation += 0.1
 	recuperation = clamp(recuperation, 0, 10)
 	#-----------KEYS INPUT--------
-	var key_right = Input.is_key_pressed(KEY_RIGHT)
-	var key_left = Input.is_key_pressed(KEY_LEFT)
+	var key_right = Input.get_action_strength("right")
+	var key_left = Input.get_action_strength("left")
 	var key_jump = Input.is_action_just_pressed("jump")
 	var key_after_puff = Input.is_action_just_released("puff")
+	#var key_run = Input.get_action_strength("run")
 	#----------MOVEMENT PLAYER---------------------
 	
-	if Global.door_cutscene or not move or died:
+	if Global.door_cutscene or not move or dead:
 		if Global.door_cutscene: velocity.y = 440
-		if not move:$AnimatedSprite.play("idle")
-		if not died: velocity.x = 0
+		#if not move:$AnimatedSprite.play("idle")
+		if not dead: velocity.x = 0
 		if Global.door_cutscene:back()
 		
-	elif not Global.door_cutscene or move or not died:
+	elif not Global.door_cutscene or move or not dead:
 		if key_right:
 			velocity.x += round(speed_x) * Global.deltal
 			if sign($Position2D.position.x) == 1:
@@ -63,50 +71,60 @@ func _physics_process(delta):
 				$Position2D.position.x *= -1
 		
 		if key_right or key_left:
-			speed_x += 0.3 #* delta
+			speed_x += 0.2 #* delta
 		else:
-			speed_x -= 0.5 #* delta
+			speed_x -= 0.5#speed_x -= 0.5 #* delta
 	
-	if shoot <= round(0):
-		if speed_x > 23: speed_x = 23
-	else:
-		if speed_x > 13: speed_x = 13
-	if speed_x < 0: speed_x = 0
+	if speed_x > limit_speed: speed_x = limit_speed
+	if speed_x < 8: speed_x = 8
 	
-	if velocity.x > 0: 
-		$AnimatedSprite.flip_h = false
-		$Position2D.position.x = -9
-	if velocity.x < 0: 
-		$AnimatedSprite.flip_h = true
+	if round(velocity.x) > 0: 
+		anim.flip_h = false
 		$Position2D.position.x = 9
+	elif round(velocity.x) < 0: 
+		anim.flip_h = true
+		$Position2D.position.x = -9
 	
-	if is_on_floor(): velocity.x *= 0.89
-	#--------LIMIT VELOCITY.X--------------
-	if velocity.x > 108: velocity.x = 108 #95
-	if velocity.x < -108: velocity.x = -108
-	if abs(round(velocity.x)) < speed_x * 0.15: velocity.x = 0
+	if is_on_floor(): velocity.x *= 0.90
+	
+	if dead:
+		$Camera2D.current = false 
+		velocity.x = 0
+	else:
+		$Camera2D.current = true
+	
+	limit_velocityx = clamp(limit_velocityx, 32, 109)
+	
+	velocity.x = clamp(velocity.x, -limit_velocityx, limit_velocityx)
+	
+	if abs(round(velocity.x)) < speed_x * 0.2: velocity.x = 0
+	#print(velocity.x)
 	#--------FLOOR----------
 	if is_on_floor():
-		if not Global.door_cutscene and key_jump and not died:
-			if move:
+		if get_floor_normal().x == 0: velocity.y = 0
+		if not Global.door_cutscene and key_jump and not dead:
+			if move and not Global.bonusstage:
 				velocity.y = -220
 				snap_select = Vector2.ZERO
 				$JumpSFX.playing = true
+		
 		jump_force -= 0.7 * Global.deltal
 	else:
-		velocity.y += gravity_y  * delta
 		jump_force = 3
+		velocity.y += gravity_y  * delta
+	
+	if velocity.y > 250: velocity.y = 250
 	#--------SHOOT KEY------------------
-	if key_after_puff and power >= 0.4 and not died:
+	if key_after_puff and power >= 0.4 and not dead:
 		if move:
 			shoot()
-			shoot = 3
-			power -= 1
+			shooter = 3
+			power -= 1.5
 			$AttackSFX.playing = true
-	shoot -= 0.2
+	shooter -= 0.2
 	power += 0.02 
 	
-	shoot = max(shoot, 0)
+	shooter = max(shooter, 0)
 	power = clamp(power, 0, 3)
 	
 	Global.player_power = power
@@ -116,28 +134,15 @@ func _physics_process(delta):
 	velocity = move_and_slide_with_snap(velocity, snap_select, Vector2.UP, true, 4, deg2rad(45))
 	#-----------SLOPE WALL----------------
 	if is_on_floor():
-		snap_select = Vector2.DOWN * 16
-		
-		#27º e 45º
-		if get_floor_normal().x == 0:
-			slope_detect = false
-		else:
-			slope_detect = true
-		
-		if get_floor_normal().x <= 45:
-			if $AnimatedSprite.flip_h == true: ground = -1
-			if $AnimatedSprite.flip_h == false: ground = 1
-		if get_floor_normal().x > 45:
-			if $AnimatedSprite.flip_h == true: ground = -2
-			if $AnimatedSprite.flip_h == false: ground = 2
-	else:
-		snap_select = Vector2.ZERO
+		snap_select = Vector2.DOWN * 8#16
+	#else:
+	#	snap_select = Vector2.ZERO
 		
 	#---------EXPORT--------------------
 	
 	#---------ROUND POS----------------
-	$AnimatedSprite.position.x = round($AnimatedSprite.position.x)
-	$AnimatedSprite.position.y = round($AnimatedSprite.position.y)
+	anim.position.x = round(anim.position.x)
+	anim.position.y = round(anim.position.y)
 	#---------CAMERA 2D----------------
 	#$Camera2D.limit_right = right_limit_x
 	#$Camera2D.limit_left = left_limit_x
@@ -145,42 +150,64 @@ func _physics_process(delta):
 	#$Camera2D.limit_up = top_limit_y
 #---------END-----------------
 func animation():
-	if not died:
+	anim.global_rotation = get_floor_normal().x
+	
+	
+	var acce : bool
+	if Input.get_action_strength("right") and round(velocity.x) < 0 or Input.get_action_strength("left") and round(velocity.x) > 0:
+		acce = true
+		speed_x = 5.0
+	else:
+		acce = false
+	
+	if not dead:
 		if is_on_floor():
 			if jump_force == 0:
-				if shoot == 0:
+				if shooter == 0:
 					if abs(round(velocity.x)) > 0:
-						$AnimatedSprite.play("walk")
-						$AnimatedSprite.speed_scale = abs(round(velocity.x)) * 0.045#0.03
+						if not acce:
+							if abs(round(speed_x)) < 11:
+								anim.play("walk")
+								anim.speed_scale = abs(round(velocity.x)) * 0.035#0.030
+							else:
+								anim.play("run")
+								anim.speed_scale = abs(round(velocity.x)) * 0.045#0.035
+							#$AnimatedSprite.speed_scale = abs(round(velocity.x)) * 0.045#0.03
+						else:
+							anim.play("front_back")#("died")
+							anim.frame = 1#0
+							anim.stop()
 					else:
 						if slope_detect:
-							$AnimatedSprite.play("idle_angulos")
-							if ground == -1: $AnimatedSprite.frame = 0
-							elif ground == 1: $AnimatedSprite.frame = 1
-							elif ground == -2: $AnimatedSprite.frame = 2
-							elif ground == 2: $AnimatedSprite.frame = 3
-							$AnimatedSprite.stop()
+							#$AnimatedSprite.play("idle_angulos")
+							#if ground == -1: $AnimatedSprite.frame = 0
+							#elif ground == 1: $AnimatedSprite.frame = 1
+							#elif ground == -2: $AnimatedSprite.frame = 2
+							#elif ground == 2: $AnimatedSprite.frame = 3
+							anim.stop()
 						else:
-							$AnimatedSprite.play("idle")
+							anim.play("idle")
+							anim.speed_scale = 2
 				else:
-					$AnimatedSprite.play("attack")
-					$AnimatedSprite.frame = round(shoot)
-					$AnimatedSprite.stop()
+					anim.play("attack")
+					anim.frame = round(shooter)
+					anim.stop()
 			else:
-				$AnimatedSprite.play("jump")
-				$AnimatedSprite.frame = 1#3
-				$AnimatedSprite.stop()
+				anim.play("jump")
+				anim.frame = 1#3
+				anim.stop()
 		else:
-			$AnimatedSprite.play("jump")
-			if velocity.y < -120:
-				$AnimatedSprite.frame = 0#0
-			elif velocity.y < -50:
-				$AnimatedSprite.frame = 0#1
+			anim.play("jump")
+			if velocity.y < -50:
+				anim.frame = 0#0
+			#elif velocity.y < 0:
+			#	$AnimatedSprite.frame = 2#1
 			else:
-				$AnimatedSprite.frame = 0#2
-			$AnimatedSprite.stop()
+				anim.frame = 2#2
+			anim.stop()
 	else:
-		$AnimatedSprite.play("died")
+		anim.play("died")
+		anim.speed_scale = 3
 #------------------------------------
 func shoot():
 	#-----------VARIABLES--------------
@@ -188,19 +215,19 @@ func shoot():
 	get_parent().add_child(bullet_instance)
 	bullet_instance.position = $Position2D.global_position
 	#-----------SYSTEM-----------------
-	if $AnimatedSprite.flip_h == false:
+	if anim.flip_h == false:
 		bullet_instance.set_direction(1)
 	else:
 		bullet_instance.set_direction(-1)
 
 func front():
-	$AnimatedSprite.play("front_back")
-	$AnimatedSprite.frame = 1
-	$AnimatedSprite.stop()
+	anim.play("front_back")
+	anim.frame = 1
+	anim.stop()
 func back():
-	$AnimatedSprite.play("front_back")
-	$AnimatedSprite.frame = 0
-	$AnimatedSprite.stop()
+	anim.play("front_back")
+	anim.frame = 0
+	anim.stop()
 
 
 func _on_Area2D_area_entered(area):
@@ -211,6 +238,11 @@ func _on_Area2D_area_entered(area):
 			damage(-3)
 		if Global.player_life <= 0:
 			died()
+	if area.is_in_group("Jump"):
+		if Input.is_action_pressed("jump"):
+			velocity.y = -280
+		else:
+			velocity.y = -210
 
 func _on_Area2D_body_entered(body):
 	if recuperation > 9.9 and body.is_in_group("Danger") or recuperation > 9.9 and body.is_in_group("Mortal"):
@@ -219,18 +251,16 @@ func _on_Area2D_body_entered(body):
 			died()
 
 func damage(damage):
+	velocity.x -= $Position2D.position.x * 52
 	Global.player_life += damage
 	recuperation = 0
 	if Global.player_life > 0: $DamageSFX.playing = true
 
-func damaged(time):
+func damaged():
 	if recuperation < 9.9:
-		$AnimatedSprite.visible = false
-		yield(get_tree().create_timer(time), "timeout")
-		$AnimatedSprite.visible = true
-		yield(get_tree().create_timer(time), "timeout")
+		$AnimationPlayer.play("damage")
 
 func died():
-	died = true
+	dead = true
 	velocity.y = -210
 	$DiedSFX.playing = true

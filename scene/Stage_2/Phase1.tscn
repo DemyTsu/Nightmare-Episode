@@ -13,6 +13,7 @@
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 10 )
+enemies_number = -1
 
 [node name="TileMap2" type="TileMap" parent="."]
 tile_set = ExtResource( 5 )

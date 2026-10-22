@@ -8,30 +8,31 @@ var music : int
 export var UI = false
 export var scene_options = false
 
-func _process(delta):
+func _process(_delta):
 	if scene_options:
 		get_tree().change_scene("res://scene/Menu.tscn")
+		
 	
 	if Global.options_vhs < 1:#if VHS < 1:
 		Global.VHS = true
-		$UI/Text2.text = "VHS $"
+		$UI/Text2.text = "VHS X"
 	if Global.options_vhs > 0:#VHS > 0:
 		Global.VHS = false
-		$UI/Text2.text = "VHS %"
+		$UI/Text2.text = "VHS"
 	
 	if Global.options_sfx < 1:#SFX < 1:
 		Global.SFX = true
-		$UI/Text1.text = "SFX $"
+		$UI/Text1.text = "SFX X"
 	if Global.options_sfx > 0:#SFX > 0:
 		Global.SFX = false
-		$UI/Text1.text = "SFX %"
+		$UI/Text1.text = "SFX"
 	
 	if Global.options_mute < 1:#music < 1:
 		Global.mute = true
-		$UI/Text3.text = "Music $"
+		$UI/Text3.text = "MUSIC X"
 	if Global.options_mute > 0:#music > 0:
 		Global.mute = false
-		$UI/Text3.text = "Music %"
+		$UI/Text3.text = "MUSIC"
 	
 	if UI == true:
 		if Input.is_action_just_pressed("up"):

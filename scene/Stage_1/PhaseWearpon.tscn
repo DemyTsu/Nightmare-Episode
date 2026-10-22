@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://scene/Player.tscn" type="PackedScene" id=1]
 [ext_resource path="res://recourse/tileset1.tres" type="TileSet" id=2]
@@ -16,15 +16,17 @@
 [ext_resource path="res://assets/Stage1/backk3.png" type="Texture" id=14]
 [ext_resource path="res://script/Cloud.gd" type="Script" id=15]
 [ext_resource path="res://assets/Stage1/backk5.png" type="Texture" id=16]
+[ext_resource path="res://assets/Stage1/CloudLayer2.png" type="Texture" id=17]
 
 [node name="Node2D2" type="Node2D"]
 script = ExtResource( 6 )
+enemies_number = 4
 
 [node name="TileMapDecoration" type="TileMap" parent="."]
 tile_set = ExtResource( 5 )
 cell_size = Vector2( 16, 16 )
 format = 1
-tile_data = PoolIntArray( -65521, 0, 65539, 15, 0, 65538, 65551, 0, 65538, 65552, 0, 65539, 131081, 0, 1, 131082, 0, 1, 131086, 0, 0, 131087, 0, 65538, 131088, 0, 65538, 131089, 0, 0, 131090, 0, 0, 131091, 0, 0, 196613, 0, 1, 196614, 0, 1, 262147, 0, 65539, 393214, 0, 0, 393215, 0, 0, 327680, 0, 0, 327681, 0, 0, 327683, 0, 65538, 393218, 0, 0, 393219, 0, 65538, 393228, 0, 2, 458755, 0, 65538, 458756, 0, 0, 458759, 0, 0, 458760, 0, 0, 458763, 0, 0, 458764, 0, 0, 458765, 0, 0 )
+tile_data = PoolIntArray( -65517, 0, 3, 17, 0, 0, 131087, 0, 3, 131088, 0, 0, 196613, 0, 0, 196617, 0, 3, 327681, 0, 0, 458758, 0, 0, 458761, 0, 0, 458762, 0, 3 )
 
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = ExtResource( 2 )
@@ -32,17 +34,19 @@ cell_size = Vector2( 16, 16 )
 collision_layer = 3
 collision_mask = 3
 format = 1
-tile_data = PoolIntArray( 196617, 0, 196608, 196618, 0, 196610, 196622, 0, 196608, 196623, 0, 196609, 196624, 0, 196609, 196625, 0, 196609, 196626, 0, 196609, 196627, 0, 196609, 262149, 0, 196608, 262150, 0, 196610, 262153, 0, 196611, 262154, 0, 196611, 262158, 0, 196611, 262159, 0, 196611, 262160, 0, 196611, 262161, 0, 196611, 262162, 0, 196611, 262163, 0, 196611, 327685, 0, 196611, 327686, 0, 196611, 327689, 0, 196611, 327690, 0, 196611, 327694, 0, 196611, 327695, 0, 196611, 327696, 0, 196611, 327697, 0, 196611, 327698, 0, 196611, 327699, 0, 196611, 458750, 0, 1, 458751, 0, 1, 393216, 0, 1, 393217, 0, 1, 393218, 6, 3, 393221, 0, 196611, 393222, 0, 196611, 393225, 0, 196611, 393226, 0, 196611, 393230, 0, 196611, 393231, 0, 196611, 393232, 0, 196611, 393233, 0, 196611, 393234, 0, 196611, 393235, 0, 196611, 524286, 0, 196611, 524287, 0, 196611, 458752, 0, 196611, 458753, 0, 196611, 458754, 6, 196611, 458755, 6, 131074, 458756, 6, 131075, 458757, 0, 196611, 458758, 0, 196611, 458761, 0, 196611, 458762, 0, 196611, 458766, 0, 196611, 458767, 0, 196611, 458768, 0, 196611, 458769, 0, 196611, 458770, 0, 196611, 458771, 0, 196611, 589822, 0, 65537, 589823, 0, 65537, 524288, 0, 65537, 524289, 0, 65537, 524290, 0, 65537, 524291, 0, 65537, 524292, 6, 196611, 524293, 0, 1, 524294, 0, 1, 524295, 0, 1, 524296, 0, 1, 524297, 0, 1, 524298, 0, 1, 524299, 0, 1, 524300, 0, 1, 524301, 0, 1, 524302, 0, 1, 524303, 0, 1, 524304, 0, 1, 524305, 0, 1, 524306, 0, 1, 524307, 0, 1, 655358, 0, 65537, 655359, 0, 65537, 589824, 0, 65537, 589825, 0, 65537, 589826, 0, 65537, 589827, 0, 65537, 589828, 0, 65537, 589829, 0, 65537, 589830, 0, 65537, 589831, 0, 65537, 589832, 0, 65537, 589833, 0, 65537, 589834, 0, 65537, 589835, 0, 65537, 589836, 0, 65537, 589837, 0, 65537, 589838, 0, 65537, 589839, 0, 65537, 589840, 0, 65537, 589841, 0, 65537, 589842, 0, 65537, 589843, 0, 65537 )
+tile_data = PoolIntArray( -393217, 0, 65537, -458732, 0, 65537, -327681, 0, 65537, -393196, 0, 65537, -262145, 0, 65537, -327660, 0, 65537, -196609, 0, 65537, -262124, 0, 65537, -131073, 0, 65537, -196588, 0, 65537, -65537, 0, 65537, -131052, 0, 65537, -1, 0, 65537, -65516, 0, 65537, 65535, 0, 65537, 18, 0, 196608, 19, 0, 196609, 20, 0, 65537, 131071, 0, 65537, 65553, 0, 196608, 65554, 0, 196611, 65555, 0, 196611, 65556, 0, 65537, 196607, 0, 65537, 131089, 0, 196611, 131090, 0, 196611, 131091, 0, 196611, 131092, 0, 65537, 262143, 0, 65537, 196622, 0, 196608, 196623, 0, 196609, 196624, 0, 196609, 196625, 0, 196609, 196626, 0, 196609, 196627, 0, 196609, 196628, 0, 65537, 327679, 0, 65537, 262149, 0, 196608, 262150, 0, 196610, 262153, 0, 196608, 262154, 0, 196610, 262158, 0, 196611, 262159, 0, 196611, 262160, 0, 196611, 262161, 0, 196611, 262162, 0, 196611, 262163, 0, 196611, 262164, 0, 65537, 393215, 0, 65537, 327685, 0, 196611, 327686, 0, 196611, 327689, 0, 196611, 327690, 0, 196611, 327694, 0, 196611, 327695, 0, 196611, 327696, 0, 196611, 327697, 0, 196611, 327698, 0, 196611, 327699, 0, 196611, 327700, 0, 65537, 458750, 0, 1, 458751, 0, 1, 393216, 0, 1, 393217, 0, 1, 393218, 6, 3, 393221, 0, 196611, 393222, 0, 196611, 393225, 0, 196611, 393226, 0, 196611, 393230, 0, 196611, 393231, 0, 196611, 393232, 0, 196611, 393233, 0, 196611, 393234, 0, 196611, 393235, 0, 196611, 393236, 0, 65537, 524286, 0, 196611, 524287, 0, 196611, 458752, 0, 196611, 458753, 0, 196611, 458754, 6, 196611, 458755, 0, 1, 458756, 0, 2, 458757, 0, 196611, 458758, 0, 196611, 458761, 0, 196611, 458762, 0, 196611, 458766, 0, 196611, 458767, 0, 196611, 458768, 0, 196611, 458769, 0, 196611, 458770, 0, 196611, 458771, 0, 196611, 458772, 0, 65537, 589822, 0, 65537, 589823, 0, 65537, 524288, 0, 65537, 524289, 0, 65537, 524290, 0, 65537, 524291, 0, 65537, 524292, 0, 65537, 524293, 0, 1, 524294, 0, 1, 524295, 0, 1, 524296, 0, 1, 524297, 0, 1, 524298, 0, 1, 524299, 0, 1, 524300, 0, 1, 524301, 0, 1, 524302, 0, 1, 524303, 0, 1, 524304, 0, 1, 524305, 0, 1, 524306, 0, 1, 524307, 0, 1, 655358, 0, 65537, 655359, 0, 65537, 589824, 0, 65537, 589825, 0, 65537, 589826, 0, 65537, 589827, 0, 65537, 589828, 0, 65537, 589829, 0, 65537, 589830, 0, 65537, 589831, 0, 65537, 589832, 0, 65537, 589833, 0, 65537, 589834, 0, 65537, 589835, 0, 65537, 589836, 0, 65537, 589837, 0, 65537, 589838, 0, 65537, 589839, 0, 65537, 589840, 0, 65537, 589841, 0, 65537, 589842, 0, 65537, 589843, 0, 65537 )
 
 [node name="TileMapEnemie" type="TileMap" parent="."]
+position = Vector2( 1, 0 )
 tile_set = ExtResource( 8 )
 cell_size = Vector2( 16, 16 )
 format = 1
-tile_data = PoolIntArray( 131081, 1, 0, 458763, 0, 0 )
+tile_data = PoolIntArray( -65517, 0, 0, 9, 1, 0, 131087, 0, 0, 262147, 0, 0, 458761, 0, 0 )
 script = ExtResource( 7 )
 
 [node name="Door" parent="." instance=ExtResource( 4 )]
 position = Vector2( 280, 112 )
+door_ = false
 area_from_door = "res://scene/Stage_1/Phase1.tscn"
 
 [node name="Door2" parent="." instance=ExtResource( 4 )]
@@ -53,24 +57,26 @@ area_from_door = "res://scene/Stage_1/Phase2.tscn"
 position = Vector2( 280, 120 )
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-position = Vector2( -62, 0 )
-current = true
 zoom = Vector2( 0.4, 0.4 )
-limit_left = 0
-limit_top = -46
-limit_right = 307
-limit_bottom = 7
+limit_left = 13
+limit_top = -49
+limit_right = 320
+limit_bottom = 146
+editor_draw_limits = true
+editor_draw_drag_margin = true
 
 [node name="Control" parent="." instance=ExtResource( 3 )]
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+visible = false
 
 [node name="Sky" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 0.45, 1 )
+motion_scale = Vector2( 0.45, 0.2 )
 motion_mirroring = Vector2( 128, 0 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Sky"]
-position = Vector2( 0, -1 )
+position = Vector2( 0, -43.5 )
+scale = Vector2( 1, 1.33203 )
 texture = ExtResource( 16 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Sky/Sprite"]
@@ -79,14 +85,14 @@ texture = ExtResource( 16 )
 
 [node name="Sun" type="ParallaxLayer" parent="ParallaxBackground"]
 position = Vector2( -178, 24 )
-motion_scale = Vector2( 0, 1 )
+motion_scale = Vector2( 0, 0.05 )
 
 [node name="Sun" type="Sprite" parent="ParallaxBackground/Sun"]
 position = Vector2( 263, 28 )
 texture = ExtResource( 10 )
 
 [node name="Clouds1" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 0.4, 1 )
+motion_scale = Vector2( 0.4, 0.3 )
 motion_mirroring = Vector2( 128, 0 )
 script = ExtResource( 15 )
 scrollx = -7.5
@@ -100,7 +106,7 @@ position = Vector2( 256, 0 )
 texture = ExtResource( 13 )
 
 [node name="Florest3" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 0.45, 1 )
+motion_scale = Vector2( 0.45, 0.5 )
 motion_mirroring = Vector2( 128, 0 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest3"]
@@ -119,7 +125,7 @@ margin_bottom = 167.0
 color = Color( 0, 0.721569, 0, 1 )
 
 [node name="Florest2" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 0.7, 1 )
+motion_scale = Vector2( 0.7, 0.6 )
 motion_mirroring = Vector2( 128, 0 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest2"]
@@ -130,7 +136,7 @@ position = Vector2( 256, 0 )
 texture = ExtResource( 12 )
 
 [node name="Florest1" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 0.8, 1 )
+motion_scale = Vector2( 0.8, 0.6 )
 motion_mirroring = Vector2( 128, 0 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest1"]
@@ -141,12 +147,119 @@ position = Vector2( 256, 0 )
 texture = ExtResource( 9 )
 
 [node name="Florest" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 0.8, 1 )
+motion_scale = Vector2( 0.8, 0.7 )
 motion_mirroring = Vector2( 128, 0 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest"]
 texture = ExtResource( 11 )
 
 [node name="Sprite" type="Sprite" parent="ParallaxBackground/Florest/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 11 )
+
+[node name="ParallaxBackground2" type="ParallaxBackground" parent="."]
+
+[node name="Sky" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2( 0.45, 0.2 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Sky"]
+position = Vector2( 0, -44.5 )
+scale = Vector2( 1, 1.41016 )
+texture = ExtResource( 16 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Sky/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 16 )
+
+[node name="Sun" type="ParallaxLayer" parent="ParallaxBackground2"]
+position = Vector2( -178, 24 )
+motion_scale = Vector2( 0, 0.05 )
+
+[node name="Sun" type="Sprite" parent="ParallaxBackground2/Sun"]
+position = Vector2( 263, 28 )
+texture = ExtResource( 10 )
+
+[node name="Clouds2" type="ParallaxLayer" parent="ParallaxBackground2"]
+position = Vector2( 0, -15 )
+motion_scale = Vector2( 0.3, 0.3 )
+motion_mirroring = Vector2( 128, 0 )
+script = ExtResource( 15 )
+scrollx = -4.4
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Clouds2"]
+position = Vector2( -28, 6 )
+texture = ExtResource( 17 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Clouds2/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 17 )
+
+[node name="Clouds1" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2( 0.4, 0.3 )
+motion_mirroring = Vector2( 128, 0 )
+script = ExtResource( 15 )
+scrollx = -7.5
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Clouds1"]
+position = Vector2( 0, -4 )
+texture = ExtResource( 13 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Clouds1/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 13 )
+
+[node name="Florest3" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2( 0.45, 0.5 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest3"]
+position = Vector2( 0, 42 )
+texture = ExtResource( 14 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest3/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 14 )
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground2/Florest3"]
+margin_left = -64.0
+margin_top = 146.0
+margin_right = 324.0
+margin_bottom = 186.0
+color = Color( 0, 0.721569, 0, 1 )
+
+[node name="Florest2" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2( 0.7, 0.6 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest2"]
+position = Vector2( 0, 16 )
+texture = ExtResource( 12 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest2/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 12 )
+
+[node name="Florest1" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2( 0.8, 0.6 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest1"]
+position = Vector2( 0, 20 )
+texture = ExtResource( 9 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest1/Sprite"]
+position = Vector2( 256, 0 )
+texture = ExtResource( 9 )
+
+[node name="Florest" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2( 0.8, 0.7 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest"]
+position = Vector2( 0, 15 )
+texture = ExtResource( 11 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground2/Florest/Sprite"]
 position = Vector2( 256, 0 )
 texture = ExtResource( 11 )

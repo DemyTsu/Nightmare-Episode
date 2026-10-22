@@ -3,35 +3,40 @@ extends KinematicBody2D
 var velocity = Vector2.ZERO
 export var died = false
 
-const speed = 9
+const speed = 15#9
 var snap_select = Vector2.DOWN * 16
 
-onready var wall_detector := $RayCast2D as RayCast2D
+#onready var wall_detector := $RayCast2D as RayCast2D
 
-var direction := -1
+var direct := -1
 var impact = 0
 var follow
 onready var player = get_tree().get_first_node_in_group("Player")
 
-func _physics_process(delta):
-	var direction = sign(float(round(player.global_position.x - global_position.x ))) * Global.deltal
+func _physics_process(_delta):
+	#var direction = sign(float(round(player.global_position.x - global_position.x ))) * Global.deltal
+	
 	if died == false:
 		$CollisionShape2Dene.disabled = false
-		$RayCast2D.enabled = true
+		#$RayCast2D.enabled = true
 	else:
 		$CollisionShape2Dene.disabled = true
-		$RayCast2D.enabled = false
+		#$RayCast2D.enabled = false
 		
 	if is_on_floor():
 		snap_select = Vector2.DOWN * 16
 	else:
 		snap_select = Vector2.ZERO
 	
-	if not is_on_floor(): velocity.y += 10 * Global.deltal
+	if not is_on_floor(): velocity.y += 14 * Global.deltal
 	
-	if not died and follow: velocity.x += direction * speed
-	velocity.x = clamp(velocity.x, -77, 77)
-	if is_on_floor(): velocity.x *= 0.87
+	if not died and follow:
+		if player.global_position.x > self.global_position.x:
+			velocity.x += speed
+		else:
+			velocity.x -= speed
+	velocity.x = clamp(velocity.x, -68, 68)
+	if is_on_floor(): velocity.x *= 0.90
 	
 	if velocity.x > 0:$AnimatedSprite.flip_h = false
 	if velocity.x < 0:$AnimatedSprite.flip_h = true
@@ -44,7 +49,7 @@ func _physics_process(delta):
 				$AnimatedSprite.frame = 1
 				$AnimatedSprite.stop()
 			else:
-				if abs(velocity.x) > 0:
+				if abs(round(velocity.x)) > 0:
 					$AnimatedSprite.play("walk")
 					$AnimatedSprite.speed_scale = abs(velocity.x) * 0.04
 				else:
@@ -68,7 +73,13 @@ func _physics_process(delta):
 func _on_Area2D_area_entered(area):
 	if area.is_in_group("Bullet") and not died:
 		Global.score += 100
+		Global.enemies_death += 1
 		velocity.y = -200
+		died = true
+		$DamageSFX.playing = true
+	if area.is_in_group("Mortal") and not died:
+		Global.score += 100
+		Global.enemies_death += 1
 		died = true
 		$DamageSFX.playing = true
 	

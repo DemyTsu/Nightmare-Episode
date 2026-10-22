@@ -62,7 +62,7 @@ extents = Vector2( 6, 5.5 )
 extents = Vector2( 5, 5.5 )
 
 [sub_resource type="RectangleShape2D" id=27]
-extents = Vector2( 76, 16 )
+extents = Vector2( 57.5, 50 )
 
 [node name="KinematicBody2D" type="KinematicBody2D" groups=["Danger"]]
 collision_layer = 4
@@ -77,10 +77,18 @@ animation = "walk"
 position = Vector2( 0, 2.5 )
 shape = SubResource( 14 )
 
-[node name="RayCast2D" type="RayCast2D" parent="."]
-position = Vector2( 0, 4 )
+[node name="RayCastRIGHT" type="RayCast2D" parent="."]
+visible = false
+position = Vector2( 8, 3 )
 enabled = true
-cast_to = Vector2( 6.1, 0 )
+cast_to = Vector2( 6, 0 )
+collision_mask = 2
+
+[node name="RayCastLEFT" type="RayCast2D" parent="."]
+visible = false
+position = Vector2( -8, 3 )
+enabled = true
+cast_to = Vector2( -6.1, 0 )
 collision_mask = 2
 
 [node name="Area2D" parent="." instance=ExtResource( 3 )]
@@ -96,7 +104,7 @@ position = Vector2( 0, 1 )
 collision_layer = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
-position = Vector2( 0, -8 )
+position = Vector2( 0, 2 )
 shape = SubResource( 27 )
 
 [node name="DamageSFX" type="AudioStreamPlayer2D" parent="."]

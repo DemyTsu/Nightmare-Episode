@@ -17,11 +17,12 @@ func _start_tween():
 		self, "follow", Vector2.ZERO, move_direction, duration, Tween.TRANS_LINEAR, Tween.EASE_OUT, time
 	)
 	
+	
 	$Tween.interpolate_property(
 		self, "follow", move_direction, Vector2.ZERO, duration, Tween.TRANS_LINEAR, Tween.EASE_OUT, duration + time * 2
 	)
 	$Tween.start()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	$Plataform.position = $Plataform.position.linear_interpolate(follow, 0.05)
 	

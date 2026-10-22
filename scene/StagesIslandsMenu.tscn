@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://script/Cloud.gd" type="Script" id=1]
 [ext_resource path="res://assets/IslandPlains.png" type="Texture" id=2]
@@ -6,6 +6,7 @@
 [ext_resource path="res://assets/Stage1/Clouds.png" type="Texture" id=4]
 [ext_resource path="res://assets/Stage1/backk5.png" type="Texture" id=5]
 [ext_resource path="res://script/StartStage.gd" type="Script" id=6]
+[ext_resource path="res://recourse/DreamGrafy.otf" type="DynamicFontData" id=7]
 
 [sub_resource type="Animation" id=1]
 length = 0.001
@@ -131,10 +132,21 @@ tracks/3/keys = {
 "update": 1,
 "values": [ true ]
 }
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ) ]
+}
 
 [sub_resource type="Animation" id=16]
 resource_name = "transition"
-length = 0.2
 tracks/0/type = "value"
 tracks/0/path = NodePath(".:material:shader_param/progress")
 tracks/0/interp = 1
@@ -154,7 +166,7 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 0.2 ),
+"times": PoolRealArray( 0, 0.6 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, false ]
@@ -166,10 +178,22 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0, 0.2 ),
+"times": PoolRealArray( 0, 0.6 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, true ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
 }
 
 [sub_resource type="Animation" id=17]
@@ -193,7 +217,7 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 0.2 ),
+"times": PoolRealArray( 0, 0.6 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, true ]
@@ -205,18 +229,32 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0, 0.2 ),
+"times": PoolRealArray( 0, 0.6 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, false ]
 }
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
+}
+
+[sub_resource type="DynamicFont" id=28]
+font_data = ExtResource( 7 )
 
 [node name="Control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 6 )
 scene = "res://scene/Stage_1/Phase1.tscn"
-scene_stage = true
 
 [node name="TextureRect2" type="TextureRect" parent="."]
 margin_left = -269.0
@@ -256,9 +294,9 @@ texture = ExtResource( 3 )
 
 [node name="TextureRect" type="TextureRect" parent="Bg"]
 margin_left = 194.0
-margin_top = 227.874
+margin_top = 142.0
 margin_right = 322.0
-margin_bottom = 355.876
+margin_bottom = 270.002
 rect_scale = Vector2( 3, 3 )
 texture = ExtResource( 2 )
 
@@ -297,7 +335,7 @@ texture = ExtResource( 4 )
 material = SubResource( 14 )
 margin_right = 771.0
 margin_bottom = 520.0
-color = Color( 0, 0, 0, 1 )
+color = Color( 0, 0, 0, 0 )
 
 [node name="Animation" type="AnimationPlayer" parent="fill"]
 autoplay = "transition_out"
@@ -305,3 +343,18 @@ reset_on_save = false
 anims/RESET = SubResource( 15 )
 anims/transition = SubResource( 16 )
 anims/transition_out = SubResource( 17 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+margin_right = 780.0
+margin_bottom = 40.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="Text2" type="Label" parent="ColorRect"]
+margin_left = 130.0
+margin_top = 10.0
+margin_right = 498.0
+margin_bottom = 26.0
+rect_scale = Vector2( 1.5, 1.5 )
+custom_fonts/font = SubResource( 28 )
+text = "STAGE 1 - ISLAND PLAINS"
+align = 1

@@ -8,7 +8,7 @@ func _ready():
 	rng.randomize()
 	posX = rng.randi_range(-1, 1)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	velocity.y += 30 * Global.deltal
 	velocity.x = posX * 50
 	

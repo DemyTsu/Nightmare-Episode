@@ -3,7 +3,7 @@ extends KinematicBody2D
 var velocity = Vector2.ZERO
 export var died = false
 
-const speed = 9
+const speed = 15#9
 var snap_select = Vector2.DOWN * 16
 
 onready var wall_detector := $RayCast2D as RayCast2D
@@ -14,7 +14,7 @@ var follow = 1
 var tempo = 0
 onready var player = get_tree().get_first_node_in_group("Player")
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	velocity.y += 10 #* Global.deltal
 	
 	if is_on_floor():
@@ -27,8 +27,8 @@ func _physics_process(delta):
 			follow += 1
 			if follow > 2: follow = 1
 	else:
-		if follow == 1: velocity.x = 60
-		if follow == 2: velocity.x = -60
+		if follow == 1: velocity.x = 70
+		if follow == 2: velocity.x = -70
 	
 	tempo = clamp(tempo, 0, 5)
 	follow = clamp(follow, 1, 3)
@@ -81,6 +81,7 @@ func _physics_process(delta):
 func _on_Area2D_area_entered(area):
 	if area.is_in_group("Bullet") and not died:
 		Global.score += 100
+		Global.enemies_death += 1
 		velocity.y = -200
 		died = true
 		$DamageSFX.playing = true

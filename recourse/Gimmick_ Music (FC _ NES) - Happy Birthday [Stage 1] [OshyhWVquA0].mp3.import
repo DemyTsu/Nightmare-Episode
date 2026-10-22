@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Gimmick_ Music (FC _ NES) - Happy Birthday [Stage 1] [OshyhWVquA0].mp3-4170141ecff022f6df532c8fa015c608.mp3str"
+
+[deps]
+
+source_file="res://recourse/Gimmick_ Music (FC _ NES) - Happy Birthday [Stage 1] [OshyhWVquA0].mp3"
+dest_files=[ "res://.import/Gimmick_ Music (FC _ NES) - Happy Birthday [Stage 1] [OshyhWVquA0].mp3-4170141ecff022f6df532c8fa015c608.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

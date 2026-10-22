@@ -1,29 +1,70 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://script/HUD.gd" type="Script" id=1]
 [ext_resource path="res://assets/elementHUD1.png" type="Texture" id=2]
+[ext_resource path="res://recourse/DreamGrafy.otf" type="DynamicFontData" id=3]
 [ext_resource path="res://assets/elementHUD4.png" type="Texture" id=4]
 [ext_resource path="res://assets/elementHUD5.png" type="Texture" id=5]
+[ext_resource path="res://assets/Boxpart3.png" type="Texture" id=6]
+[ext_resource path="res://assets/Boxpart1.png" type="Texture" id=7]
+[ext_resource path="res://assets/Boxpart2.png" type="Texture" id=8]
 [ext_resource path="res://assets/elementHUD2.png" type="Texture" id=9]
 
-[sub_resource type="DynamicFontData" id=27]
-font_path = "res://recourse/DreamGrafy.ttf"
-
 [sub_resource type="DynamicFont" id=2]
-extra_spacing_char = -1
-font_data = SubResource( 27 )
+font_data = ExtResource( 3 )
+
+[sub_resource type="Animation" id=5]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+
+[sub_resource type="Animation" id=6]
+resource_name = "piscano"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("ColorRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
 
 [sub_resource type="DynamicFont" id=3]
-extra_spacing_char = -1
-font_data = SubResource( 27 )
+font_data = ExtResource( 3 )
 
 [sub_resource type="DynamicFont" id=4]
-extra_spacing_char = -1
-font_data = SubResource( 27 )
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 3 )
 
 [sub_resource type="DynamicFont" id=1]
-extra_spacing_char = -1
-font_data = SubResource( 27 )
+font_data = ExtResource( 3 )
 
 [node name="Control" type="CanvasLayer"]
 script = ExtResource( 1 )
@@ -33,63 +74,200 @@ margin_right = 769.0
 margin_bottom = 37.0
 color = Color( 0, 0, 0, 1 )
 
-[node name="Power" type="TextureProgress" parent="ColorRect"]
-margin_left = 234.0
-margin_top = 2.0
-margin_right = 298.0
-margin_bottom = 18.0
+[node name="Power" type="TextureRect" parent="ColorRect"]
+margin_left = 207.0
+margin_top = 3.0
+margin_right = 247.0
+margin_bottom = 43.0
 rect_scale = Vector2( 2, 2 )
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/Power"]
+margin_left = 16.0
+margin_right = 105.0
+margin_bottom = 16.0
+rect_scale = Vector2( 1.26521, 1 )
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/Power/TextureRect2"]
+margin_left = 89.2813
+margin_right = 94.2813
+margin_bottom = 16.0
+texture = ExtResource( 6 )
+expand = true
+stretch_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/Power"]
+margin_left = 68.5
+margin_top = 6.0
+margin_right = 132.5
+margin_bottom = 13.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="Power" type="TextureProgress" parent="ColorRect/Power"]
+margin_left = 67.5
+margin_right = 131.5
+margin_bottom = 16.0
 max_value = 3.0
 step = 0.05
 value = 1.0
 texture_under = ExtResource( 4 )
 texture_progress = ExtResource( 5 )
 
-[node name="TextPower" type="Label" parent="ColorRect/Power"]
-margin_left = -32.0
-margin_top = 0.5
-margin_right = 8.0
-margin_bottom = 40.5
+[node name="TextPower" type="Label" parent="ColorRect/Power/Power"]
+margin_left = -50.5
+margin_top = 5.0
+margin_right = 45.5
+margin_bottom = 45.0
+rect_scale = Vector2( 0.5, 0.5 )
 custom_fonts/font = SubResource( 2 )
-text = "Power"
+text = "POWER:"
 align = 3
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect/Power/Power"]
+playback_speed = 5.0
+anims/RESET = SubResource( 5 )
+anims/piscano = SubResource( 6 )
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/Power/Power"]
+visible = false
+margin_top = 6.0
+margin_right = 64.0
+margin_bottom = 12.0
+
 [node name="Stars" type="TextureRect" parent="ColorRect"]
-margin_left = 74.0
-margin_right = 121.0
-margin_bottom = 16.0
+margin_left = 94.0
+margin_top = 1.0
+margin_right = 141.0
+margin_bottom = 17.0
 rect_scale = Vector2( 2, 2 )
 texture = ExtResource( 9 )
 expand = true
 stretch_mode = 2
 
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/Stars"]
+margin_left = -49.0
+margin_top = 0.5
+margin_right = -9.0
+margin_bottom = 40.5
+texture = ExtResource( 7 )
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/Stars/TextureRect2"]
+margin_left = 16.0
+margin_right = 119.0
+margin_bottom = 16.0
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/Stars/TextureRect2/TextureRect2"]
+margin_left = 98.5
+margin_right = 103.5
+margin_bottom = 16.0
+texture = ExtResource( 6 )
+expand = true
+stretch_mode = 2
+
+[node name="Life2" type="TextureRect" parent="ColorRect/Stars"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 22.5
+margin_top = 0.5
+margin_right = 69.5
+margin_bottom = 16.5
+texture = ExtResource( 2 )
+stretch_mode = 2
+
 [node name="Life" type="TextureRect" parent="ColorRect/Stars"]
-margin_right = 47.0
+margin_left = 21.5
+margin_right = 68.5
 margin_bottom = 16.0
 texture = ExtResource( 2 )
 stretch_mode = 2
 
 [node name="TextLife" type="Label" parent="ColorRect/Stars"]
-margin_left = -31.5
-margin_top = 2.0
-margin_right = 8.5
-margin_bottom = 42.0
+margin_left = -33.5
+margin_top = 6.0
+margin_right = 78.5
+margin_bottom = 46.0
+rect_scale = Vector2( 0.5, 0.5 )
 custom_fonts/font = SubResource( 3 )
-text = "Health"
+text = "HEALTH:"
 
 [node name="Karma" type="Label" parent="ColorRect"]
-margin_left = 365.0
+visible = false
+margin_left = 370.0
 margin_top = 3.0
-margin_right = 398.0
+margin_right = 409.0
 margin_bottom = 19.0
 rect_scale = Vector2( 2, 2 )
 custom_fonts/font = SubResource( 4 )
-text = "Karma"
+text = "Karma:"
 
 [node name="Label" type="Label" parent="ColorRect/Karma"]
-margin_left = 29.5
-margin_right = 73.5
+margin_left = 37.5
+margin_right = 81.5
 margin_bottom = 26.0
 custom_fonts/font = SubResource( 1 )
 text = "000000"
+clip_text = true
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect"]
+margin_left = 504.0
+margin_top = 2.0
+margin_right = 544.0
+margin_bottom = 42.0
+rect_scale = Vector2( 2, 2 )
+texture = ExtResource( 7 )
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/TextureRect2"]
+margin_left = 16.0
+margin_right = 105.0
+margin_bottom = 16.0
+rect_scale = Vector2( 1.16, 1 )
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/TextureRect2/TextureRect2"]
+margin_left = 89.0
+margin_right = 94.0
+margin_bottom = 16.0
+texture = ExtResource( 6 )
+expand = true
+stretch_mode = 2
+
+[node name="Enemies" type="Label" parent="ColorRect/TextureRect2"]
+margin_left = 15.5
+margin_top = 5.0
+margin_right = 143.5
+margin_bottom = 21.0
+rect_scale = Vector2( 0.5, 0.5 )
+custom_fonts/font = SubResource( 4 )
+text = "ENEMIES:"
+
+[node name="Label" type="Label" parent="ColorRect/TextureRect2/Enemies"]
+margin_left = 132.0
+margin_right = 218.0
+margin_bottom = 26.0
+custom_fonts/font = SubResource( 1 )
+text = "NONE"
+clip_text = true
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+visible = false
+margin_right = 769.0
+margin_bottom = 37.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="Label" type="Label" parent="ColorRect2"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -98.5
+margin_top = 4.0
+margin_right = 37.5
+margin_bottom = 30.0
+rect_scale = Vector2( 0.5, 0.5 )
+custom_fonts/font = SubResource( 1 )
+text = "STAGE CLEAR ! ! !"
 clip_text = true

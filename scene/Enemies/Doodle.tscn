@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://script/Doodle.gd" type="Script" id=1]
 [ext_resource path="res://assets/DoobleSheet.png" type="Texture" id=2]
@@ -53,9 +53,6 @@ extents = Vector2( 6, 5.5 )
 [sub_resource type="RectangleShape2D" id=15]
 extents = Vector2( 5, 5.5 )
 
-[sub_resource type="RectangleShape2D" id=27]
-extents = Vector2( 76, 33 )
-
 [node name="KinematicBody2D" type="KinematicBody2D" groups=["Danger"]]
 collision_layer = 4
 collision_mask = 10
@@ -84,16 +81,8 @@ shape = SubResource( 15 )
 [node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
 position = Vector2( 0, 1 )
 
-[node name="Area2D2" type="Area2D" parent="."]
-collision_layer = 32
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
-shape = SubResource( 27 )
-
 [node name="DamageSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 4 )
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_Area2D_area_entered"]
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]
-[connection signal="body_entered" from="Area2D2" to="." method="_on_Area2D2_body_entered"]
-[connection signal="body_exited" from="Area2D2" to="." method="_on_Area2D2_body_exited"]

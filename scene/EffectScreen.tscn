@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://script/VHS.gd" type="Script" id=1]
+[ext_resource path="res://recourse/vetorizerpixel.tres" type="Material" id=2]
 
 [sub_resource type="Environment" id=3]
 background_mode = 4
@@ -13,8 +14,7 @@ adjustment_contrast = 0.8
 adjustment_saturation = 1.4
 
 [sub_resource type="Shader" id=2]
-code = "
-shader_type canvas_item;
+code = "shader_type canvas_item;
 
 const float PI = 3.14159265359;
 
@@ -122,3 +122,11 @@ margin_top = -18.0
 margin_right = 793.0
 margin_bottom = 521.0
 mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+material = ExtResource( 2 )
+margin_left = -21.0
+margin_top = -13.0
+margin_right = 799.0
+margin_bottom = 526.0

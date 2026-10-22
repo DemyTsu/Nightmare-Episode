@@ -22,10 +22,13 @@ func set_direction(dir):
 		$AnimatedSprite.flip_h = true
 	
 func _process(delta):
-	forcex -= 1.2 * Global.deltal
-	$AnimatedSprite.playing == true
-	position.x += speed_bullet *forcex * direction * delta
 	
+	forcex -= 1.2 * Global.deltal
+	#$AnimatedSprite.playing == true
+	position.x += speed_bullet * forcex * direction * delta
+	if forcex < -10 * Global.deltal:
+			queue_free()
+
 func _on_VisibilityNotifier2D_screen_exited():
 	queue_free()
 

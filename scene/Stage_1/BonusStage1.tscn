@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://scene/PlayerCloudVERSION.tscn" type="PackedScene" id=1]
+[ext_resource path="res://recourse/tileset1.tres" type="TileSet" id=2]
+[ext_resource path="res://assets/Protopye_BoNUS.png" type="Texture" id=3]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="PlayerWithCloud" parent="." instance=ExtResource( 1 )]
+position = Vector2( 1275, 83 )
+
+[node name="Camera2D" type="Camera2D" parent="PlayerWithCloud"]
+position = Vector2( 74, 13 )
+current = true
+zoom = Vector2( 0.4, 0.4 )
+limit_left = 0
+limit_top = -49
+limit_right = 2502
+limit_bottom = 155
+editor_draw_limits = true
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 2 )
+format = 1
+tile_data = PoolIntArray( 3, 4, 0, 10, 4, 0, 18, 4, 0, 26, 4, 0, 28, 4, 0, 34, 4, 0, 36, 4, 0, 65537, 4, 0, 65538, 4, 0, 65543, 4, 0, 65547, 4, 0, 65551, 4, 0, 65558, 4, 0, 65568, 4, 0, 65573, 4, 0, 131077, 4, 0, 131092, 4, 0, 131100, 4, 0 )
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.8, 1 )
+motion_mirroring = Vector2( 128, 0 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2( 80, 79 )
+texture = ExtResource( 3 )
+
+[node name="Sprite2" type="Sprite" parent="ParallaxBackground/ParallaxLayer/Sprite"]
+position = Vector2( 288, 0 )
+texture = ExtResource( 3 )
+flip_h = true
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground/ParallaxLayer"]
+margin_left = -1.0
+margin_top = -59.0
+margin_right = 577.0
+margin_bottom = 6.0
+color = Color( 0, 0, 0, 1 )
