@@ -1,0 +1,133 @@
+[gd_scene load_steps=19 format=2]
+
+[ext_resource path="res://assets/StarSheet.png" type="Texture" id=1]
+[ext_resource path="res://script/Enemie.gd" type="Script" id=2]
+[ext_resource path="res://scene/Enemies/AreaDamageEnemy.tscn" type="PackedScene" id=3]
+[ext_resource path="res://recourse/EnemieDamage1SFX.wav" type="AudioStream" id=4]
+
+[sub_resource type="AtlasTexture" id=28]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=38]
+atlas = ExtResource( 1 )
+region = Rect2( 32, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=29]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 32, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=30]
+atlas = ExtResource( 1 )
+region = Rect2( 16, 32, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=31]
+atlas = ExtResource( 1 )
+region = Rect2( 16, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=32]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=33]
+atlas = ExtResource( 1 )
+region = Rect2( 16, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=34]
+atlas = ExtResource( 1 )
+region = Rect2( 32, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=35]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 16, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=36]
+atlas = ExtResource( 1 )
+region = Rect2( 16, 16, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=37]
+atlas = ExtResource( 1 )
+region = Rect2( 32, 16, 16, 16 )
+
+[sub_resource type="SpriteFrames" id=13]
+animations = [ {
+"frames": [ SubResource( 28 ) ],
+"loop": true,
+"name": "died",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 38 ) ],
+"loop": true,
+"name": "idle",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 29 ), SubResource( 30 ), SubResource( 31 ) ],
+"loop": true,
+"name": "jump",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 32 ), SubResource( 33 ), SubResource( 34 ), SubResource( 35 ), SubResource( 36 ), SubResource( 37 ) ],
+"loop": true,
+"name": "walk",
+"speed": 5.0
+} ]
+
+[sub_resource type="RectangleShape2D" id=15]
+extents = Vector2( 5, 5.5 )
+
+[sub_resource type="RectangleShape2D" id=27]
+extents = Vector2( 57.5, 50 )
+
+[node name="KinematicBody2D" type="KinematicBody2D" groups=["Danger"]]
+collision_layer = 4
+collision_mask = 10
+script = ExtResource( 2 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+frames = SubResource( 13 )
+animation = "idle"
+
+[node name="CollisionShape2Dene" type="CollisionPolygon2D" parent="."]
+polygon = PoolVector2Array( 0, 8, 0, 8, -5, 8, -5, -3, 5, -3, 5, 8, 0, 8 )
+
+[node name="RayCastRIGHT" type="RayCast2D" parent="."]
+visible = false
+position = Vector2( 8, 3 )
+enabled = true
+cast_to = Vector2( 6, 0 )
+collision_mask = 2
+
+[node name="RayCastLEFT" type="RayCast2D" parent="."]
+visible = false
+position = Vector2( -8, 3 )
+enabled = true
+cast_to = Vector2( -6.1, 0 )
+collision_mask = 2
+
+[node name="Area2D" parent="." instance=ExtResource( 3 )]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2( 0, 2.5 )
+shape = SubResource( 15 )
+
+[node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+position = Vector2( 0, 1 )
+
+[node name="Area2D2" type="Area2D" parent="."]
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2( 0, 2 )
+shape = SubResource( 27 )
+
+[node name="DamageSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 4 )
+volume_db = 8.988
+pitch_scale = 1.59
+
+[node name="Position2D" type="Position2D" parent="."]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_Area2D_area_entered"]
+[connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_Area2D2_body_entered"]
+[connection signal="body_exited" from="Area2D2" to="." method="_on_Area2D2_body_exited"]

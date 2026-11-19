@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://recourse/DreamGrafy.otf" type="DynamicFontData" id=1]
+[ext_resource path="res://script/MenuPause.gd" type="Script" id=2]
+[ext_resource path="res://recourse/SoundUI1SFX.wav" type="AudioStream" id=3]
+[ext_resource path="res://recourse/SoundUI2SFX.wav" type="AudioStream" id=4]
+
+[sub_resource type="DynamicFont" id=1]
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=3]
+font_data = ExtResource( 1 )
+
+[node name="Control" type="CanvasLayer"]
+pause_mode = 2
+layer = 128
+script = ExtResource( 2 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+margin_left = -13.0
+margin_top = -8.0
+margin_right = 782.0
+margin_bottom = 521.0
+color = Color( 0, 0, 0, 0.352941 )
+
+[node name="UI" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -69.676
+margin_top = -280.04
+margin_right = -69.676
+margin_bottom = 298.224
+rect_scale = Vector2( 2, 2 )
+
+[node name="Text2" type="Label" parent="UI"]
+margin_top = -2.66663
+margin_right = 80.0
+margin_bottom = 13.3334
+rect_scale = Vector2( 0.5, 0.5 )
+custom_fonts/font = SubResource( 1 )
+text = "RESUME"
+align = 1
+
+[node name="Text3" type="Label" parent="UI"]
+modulate = Color( 0, 0, 0, 1 )
+margin_top = 14.8334
+margin_right = 112.0
+margin_bottom = 30.8334
+rect_scale = Vector2( 0.5, 0.5 )
+custom_fonts/font = SubResource( 2 )
+text = "SAVE   "
+align = 1
+
+[node name="Text1" type="Label" parent="UI"]
+modulate = Color( 0, 0, 0, 1 )
+margin_top = 33.1667
+margin_right = 80.0
+margin_bottom = 49.1667
+rect_scale = Vector2( 0.5, 0.5 )
+custom_fonts/font = SubResource( 3 )
+text = "QUIT"
+
+[node name="SoundSelectedSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 3 )
+
+[node name="SoundSelectSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 4 )
