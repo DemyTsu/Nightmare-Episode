@@ -323,56 +323,56 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -52.0
+margin_left = -63.0
 margin_top = -439.0
-margin_right = -52.0
+margin_right = -63.0
 margin_bottom = 139.264
-rect_scale = Vector2( 3, 3 )
+rect_scale = Vector2( 2, 2 )
 
 [node name="Text2" type="Label" parent="UI"]
-margin_left = 1.66666
-margin_top = 1.33333
-margin_right = 65.6667
-margin_bottom = 17.3333
+margin_left = 14.0
+margin_top = 29.5
+margin_right = 78.0
+margin_bottom = 45.5
 rect_scale = Vector2( 0.5, 0.5 )
 custom_fonts/font = SubResource( 24 )
 text = "VHS "
 
 [node name="Text3" type="Label" parent="UI"]
-margin_left = 2.0
-margin_top = 13.6667
-margin_right = 98.0
-margin_bottom = 29.6667
+margin_left = 14.3333
+margin_top = 41.8334
+margin_right = 110.333
+margin_bottom = 57.8334
 rect_scale = Vector2( 0.5, 0.5 )
 custom_fonts/font = SubResource( 25 )
 text = "MUSIC $"
 
 [node name="Text1" type="Label" parent="UI"]
-margin_left = 2.0
-margin_top = 27.0
-margin_right = 66.0
-margin_bottom = 43.0
+margin_left = 14.3333
+margin_top = 55.1667
+margin_right = 78.3333
+margin_bottom = 71.1667
 rect_scale = Vector2( 0.5, 0.5 )
 custom_fonts/font = SubResource( 26 )
 text = "SFX $"
 
 [node name="Text4" type="Label" parent="UI"]
-margin_left = 3.0
-margin_top = 45.3333
-margin_right = 67.0
-margin_bottom = 61.3333
+margin_left = 15.3333
+margin_top = 73.5
+margin_right = 79.3333
+margin_bottom = 89.5
 rect_scale = Vector2( 0.5, 0.5 )
 custom_fonts/font = SubResource( 27 )
 text = "MENU"
 
 [node name="Text5" type="Label" parent="UI"]
-margin_left = -8.33335
-margin_top = -18.6666
-margin_right = 103.667
-margin_bottom = -2.66663
+margin_left = -0.833344
+margin_top = -14.6666
+margin_right = 111.167
+margin_bottom = 1.3334
 rect_scale = Vector2( 0.5, 0.5 )
 custom_fonts/font = SubResource( 28 )
-text = "OPTIONS"
+text = "OPTIONS:"
 
 [node name="fill" type="ColorRect" parent="."]
 material = SubResource( 14 )

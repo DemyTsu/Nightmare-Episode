@@ -1,7 +1,7 @@
 [gd_scene load_steps=19 format=2]
 
 [ext_resource path="res://scene/HUD.tscn" type="PackedScene" id=1]
-[ext_resource path="res://scene/Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scene/Player/Player.tscn" type="PackedScene" id=2]
 [ext_resource path="res://recourse/tileset1.tres" type="TileSet" id=3]
 [ext_resource path="res://script/Phase.gd" type="Script" id=4]
 [ext_resource path="res://scene/DoorSystem.tscn" type="PackedScene" id=5]

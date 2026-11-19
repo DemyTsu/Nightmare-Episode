@@ -1,18 +1,15 @@
 extends Area2D
 
-var speed_bullet := 23
+var speed_bullet := 0.5#23
 onready var player = get_tree().get_first_node_in_group("Player")
 var follw
 var speed_y := 9
-var direction = 1
-var forcex = 18#16
+var direction : int
+var forcex = 13#16
 var destroyed = null
 
 func collide_with_wall():
 	return $RayCastLeft.is_colliding() or $RayCastRight.is_colliding()
-
-func _ready():
-	position.y = speed_y * -100
 
 func set_direction(dir):
 	direction = dir
@@ -21,14 +18,25 @@ func set_direction(dir):
 	else:
 		$AnimatedSprite.flip_h = true
 	
-func _process(delta):
+func _physics_process(_delta):
+	print(direction)
 	
-	forcex -= 1.2 * Global.deltal
-	#$AnimatedSprite.playing == true
-	position.x += speed_bullet * forcex * direction * delta
-	if forcex < -10 * Global.deltal:
-			queue_free()
+	if $AnimatedSprite.flip_h:
+		$AnimatedSprite.global_rotation -= 0.5
+	else:
+		$AnimatedSprite.global_rotation += 0.5
+	
+	forcex -= 0.8 * Global.deltal
+	
+	position.x += speed_bullet * forcex * direction * Global.deltal
+	if forcex < -10:
+		queue_free()
 
 func _on_VisibilityNotifier2D_screen_exited():
 	queue_free()
 
+
+
+#func _on_Area2D_body_entered(body):
+#	if body.is_in_group("Danger"):
+#		body.dpartdir = direction * -132

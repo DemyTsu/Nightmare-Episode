@@ -6,6 +6,8 @@ extends CanvasLayer
 #size up: x = 806 y = 37
 
 var score = 0
+
+
 func _process(_delta):
 	#----------------------------------
 	$ColorRect/Stars/Life.rect_size.x = 16 * Global.player_life
@@ -27,9 +29,16 @@ func _process(_delta):
 	#----------------------------------------
 	if Global.enemies_death > Global.enemies_scores:
 		$ColorRect/TextureRect2/Enemies/Label.modulate = Color(1, 1, 1)
+		all_enemie()
 	else:
 		$ColorRect/TextureRect2/Enemies/Label.modulate = Color(0, 0, 0)
 	if not Global.hide_HUD_enemie_score:
 		$ColorRect/TextureRect2/Enemies/Label.text = "NONE"
 	else:
 		$ColorRect/TextureRect2/Enemies/Label.text = str(Global.enemies_death) + "-" + (str(Global.enemies_scores + 1))
+	
+	#----------------------------------------
+
+func all_enemie():
+	$ColorRect/TextureRect2/Enemies/Label/AnimationPlayer.play("anim")
+	

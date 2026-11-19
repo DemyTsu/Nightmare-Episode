@@ -1,8 +1,6 @@
 extends Control
 
 
-const save_path = "user://cartuch.save"
-
 var options = 0
 export var scene_options = false
 export var stageview = false
@@ -14,6 +12,7 @@ func _ready():
 func _process(_delta):
 	if scene_options: get_tree().change_scene("res://scene/Options.tscn")
 	if stageview: get_tree().change_scene("res://scene/StagesIslandsMenu.tscn")
+	
 	if UI == true:
 		if Input.is_action_just_pressed("up"):
 			options -= 1
@@ -71,8 +70,5 @@ func _process(_delta):
 			#$UI/Text1.scale = lerp($Text1.scale,Vector2(1,1),0.15)
 			
 			if Input.is_action_just_pressed("jump"):
-				load_save()
+				
 				$SoundSelectedSFX.playing = true
-
-func load_save():
-	pass

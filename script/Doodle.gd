@@ -12,13 +12,17 @@ var direction := -1
 var impact = 0
 var follow = 1
 var tempo = 0
+var dpartdir : float
 onready var player = get_tree().get_first_node_in_group("Player")
+const dpart = preload("res://scene/Enemies/EnemiesParticules.tscn")
+const bullet = preload("res://scene/Player/Bullet.tscn")
 
 func _physics_process(_delta):
-	velocity.y += 10 #* Global.deltal
+	velocity.y += 10 * Global.deltal
 	
 	if is_on_floor():
 		velocity.x *= 0.86
+		
 		tempo += 0.2
 		if tempo >= 5:
 			velocity.y = -210
@@ -26,9 +30,9 @@ func _physics_process(_delta):
 			
 			follow += 1
 			if follow > 2: follow = 1
-	else:
-		if follow == 1: velocity.x = 70
-		if follow == 2: velocity.x = -70
+	#else:
+		#if follow == 1: velocity.x = 70
+		#if follow == 2: velocity.x = -70
 	
 	tempo = clamp(tempo, 0, 5)
 	follow = clamp(follow, 1, 3)
@@ -41,10 +45,8 @@ func _physics_process(_delta):
 		$CollisionShape2Dene.disabled = true
 		$RayCast2D.enabled = false
 		
-	#if is_on_floor():
-	#	snap_select = Vector2.DOWN * 16
-	#else:
-	#	snap_select = Vector2.ZERO
+	if is_on_floor():
+		snap_select = Vector2.DOWN * 8
 	
 	
 	if velocity.x > 0:$AnimatedSprite.flip_h = false
@@ -52,6 +54,7 @@ func _physics_process(_delta):
 		
 	if died == false: 
 		if is_on_floor():
+			$AnimatedSprite.global_rotation = 0
 			impact -= 0.2
 			if impact > 0:
 				$AnimatedSprite.play("impact")
@@ -68,10 +71,13 @@ func _physics_process(_delta):
 		else:
 			impact = 1
 			$AnimatedSprite.play("jump")
-			$AnimatedSprite.speed_scale = 5
+			$AnimatedSprite.frame = 1
+			$AnimatedSprite.stop()
+			$AnimatedSprite.global_rotation += 0.5
 	elif died == true:
 		$AnimatedSprite.play("impact")
 		$AnimatedSprite.speed_scale = 1.5
+		$AnimatedSprite.global_rotation = 0
 	if impact < 0:
 		impact = 0
 	
@@ -80,22 +86,34 @@ func _physics_process(_delta):
 
 func _on_Area2D_area_entered(area):
 	if area.is_in_group("Bullet") and not died:
-		Global.score += 100
-		Global.enemies_death += 1
 		velocity.y = -200
 		died = true
+		
+		player.zoomCamera()
+		Global.enemies_death += 1
+		dead()
+		$DamageSFX.playing = true
+	
+	if area.is_in_group("Mortal") and not died:
+		died = true
+		
+		player.zoomCamera()
+		Global.enemies_death += 1
+		dead()
 		$DamageSFX.playing = true
 	
 func _on_VisibilityNotifier2D_screen_exited():
 	if died == true:
 		queue_free()
 
-
-#func _on_Area2D2_body_entered(body):
-#	if body.is_in_group("Player"):
-#		follow = true
-
-
-#func _on_Area2D2_body_exited(body):
-#	if body.is_in_group("Player"):
-#		follow = false
+func dead():
+	var dpart_instance = dpart.instance()
+	var bullet_instance = bullet.instance()
+	get_parent().call_deferred("add_child", dpart_instance)
+	
+	dpart_instance.global_position = self.global_position
+	
+	dpart_instance.linear_velocity.x = velocity.x
+	dpart_instance.anim = "dooble"
+	
+	queue_free()

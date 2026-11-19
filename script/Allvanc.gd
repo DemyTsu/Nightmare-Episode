@@ -18,8 +18,8 @@ func _physics_process(_delta):
 	time = clamp(time, 0, 3)
 	animation_time = clamp(animation_time, 0, 3)
 	
-	$KinematicBody2D/AnimatedSprite.frame = round(animation_time)
-	
+	#$KinematicBody2D/Position2D/AnimatedSprite.rotation = animation_time
+	$KinematicBody2D/AnimatedSprite.rotation = animation_time
 	if time > 0:
 		$KinematicBody2D/Area2D/CollisionShape2D.disabled = true
 		$KinematicBody2D/CollisionShape2D.disabled = true

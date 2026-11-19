@@ -1,6 +1,6 @@
 extends Node2D
 
-export(float) var scrollx = -0.1
+export(float) var scrollx = -0.5
 var duration = 0
 export var type = 1
 

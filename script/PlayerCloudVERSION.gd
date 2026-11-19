@@ -31,14 +31,14 @@ onready var anim : AnimatedSprite = $AnimatedSprite
 func _ready():
 	$AnimatedSprite.visible = true
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	#-------------FUNCTIONS---------------------
 	animation()
 	#------------KEYS--------------------------
 	var key_right = Input.get_action_strength("right")
 	var key_left = Input.get_action_strength("left")
-	var key_jump = Input.is_action_just_pressed("jump")
-	var key_after_puff = Input.is_action_just_released("puff")
+	#var key_jump = Input.is_action_just_pressed("jump")
+	#var key_after_puff = Input.is_action_just_released("puff")
 	#var key_run = Input.get_action_strength("run")
 	#----------MOVEMENT PLAYER---------------------
 	
@@ -82,7 +82,7 @@ func _physics_process(delta):
 	velocity = move_and_slide_with_snap(velocity, snap_select, Vector2.UP, true, 4, deg2rad(45))
 	#-----------SLOPE WALL----------------
 	if is_on_floor():
-		snap_select = Vector2.DOWN * 16
+		#snap_select = Vector2.DOWN * 16
 		
 		#27º e 45º
 		if get_floor_angle() > 1:
@@ -108,7 +108,7 @@ func animation():
 	var acce : bool
 	if Input.get_action_strength("right") and round(velocity.x) < 0 or Input.get_action_strength("left") and round(velocity.x) > 0:
 		acce = true
-		speed_x = 5.0
+		speed_x = 8.0
 	else:
 		acce = false
 	

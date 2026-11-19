@@ -20,8 +20,9 @@ func set_direction(dir):
 		$AnimatedSprite.flip_h = true
 	
 func _process(delta):
-	forcex -= 1.2 * Global.deltal
-	#gravidad
+	self.global_rotation += 0.5
+	forcex -= 1.2* Global.deltal
+	
 	position.y += speed_y * delta
 	speed_y += 6
 	

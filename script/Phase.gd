@@ -3,13 +3,15 @@ extends Node2D #Phase.gd
 export var next_stage = false 
 export(String, FILE, "*.tscn") var scene : String
 export(String, FILE, "*.tscn") var stage : String
-export var enemies_number : int = 0
+export var enemies_number : int = 5
 export var show_HUD_score = true
 var wait_to_next_sceme = 0
 export var background_music = 2
 #export var bonusstage = false
+export var pause = true
 
 func _ready():
+	Global.menu = pause
 	Global.background_music = background_music
 	
 	Global.door_cutscene = false

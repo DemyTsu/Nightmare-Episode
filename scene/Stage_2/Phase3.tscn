@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=2]
 
-[ext_resource path="res://scene/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scene/Player/Player.tscn" type="PackedScene" id=1]
 [ext_resource path="res://recourse/tileset2.tres" type="TileSet" id=2]
 [ext_resource path="res://script/Phase.gd" type="Script" id=3]
 

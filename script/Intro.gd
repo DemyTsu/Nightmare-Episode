@@ -1,12 +1,7 @@
-extends AnimatedSprite
+extends Node
 
-export var particules = false
-const particulesload = preload("res://scene/Particules.tscn")
+export (String, FILE, "*.tscn") var scene : String
 
-func _process(_delta):
-	if particules == true:
-		for _i in range(15):
-			var newParticules = particulesload.instance()
-			get_parent().add_child(newParticules)
-		
-		set_process(false) 
+func intro():
+	get_tree().change_scene(scene)
+

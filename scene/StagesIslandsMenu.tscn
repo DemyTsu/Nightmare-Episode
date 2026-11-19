@@ -257,10 +257,10 @@ script = ExtResource( 6 )
 scene = "res://scene/Stage_1/Phase1.tscn"
 
 [node name="TextureRect2" type="TextureRect" parent="."]
-margin_left = -269.0
-margin_top = -68.0
-margin_right = 538.0
-margin_bottom = 188.0
+margin_left = -372.0
+margin_top = -2.99998
+margin_right = 435.0
+margin_bottom = 253.0
 rect_scale = Vector2( 3, 3 )
 texture = ExtResource( 5 )
 expand = true
@@ -293,10 +293,10 @@ position = Vector2( -128, 1.52588e-05 )
 texture = ExtResource( 3 )
 
 [node name="TextureRect" type="TextureRect" parent="Bg"]
-margin_left = 194.0
-margin_top = 142.0
-margin_right = 322.0
-margin_bottom = 270.002
+margin_left = 210.0
+margin_top = 214.0
+margin_right = 338.0
+margin_bottom = 342.002
 rect_scale = Vector2( 3, 3 )
 texture = ExtResource( 2 )
 

@@ -14,15 +14,13 @@ var shhoot = 0
 export var idle = true
 
 func _ready():
-	velocity.y = -210
 	$AnimatedSprite.visible = true
 	
 func _physics_process(delta):
-	if not dead: shoot()
+	#if not dead: shoot()
 	damaged(0.06)
 	#------------------IA CENTER-------------------------------------
 	#------------------DIRECTION-------------------------------
-	#var direction = sign(float(round(player.global_position.x - global_position.x ))) * Global.deltal
 	power += 0.1
 	#---------------------------------------------
 	shhoot -= 0.2#0.1
@@ -39,19 +37,25 @@ func _physics_process(delta):
 	
 	if dead == false:
 		if idle == false:
-			if player.global_position.x > self.global_position.x:
-				velocity.x += 4
-			else:
-				velocity.x -= 4
+			if not player.dead:
+				if player.global_position.x > self.global_position.x:
+					velocity.x += 4 * Global.deltal
+				else:
+					velocity.x -= 4 * Global.deltal
+			
 		if idle == true: velocity.x = 0
+		
 		if Global.player_life <= 0:
 			velocity.x *= 0.87
+		
 		if velocity.x < 0: 
 			$AnimatedSprite.flip_h = false
 			$Position2D.position.x = -6
+		
 		if velocity.x > 0: 
 			$AnimatedSprite.flip_h = true
 			$Position2D.position.x = 6
+		
 		if idle == false:
 			if abs(round(velocity.x)) > 0:
 				if round(shhoot) < 1:
@@ -65,6 +69,7 @@ func _physics_process(delta):
 				
 		$CollisionShape2D.disabled = false
 	else:
+		
 		$CollisionShape2D.disabled = true
 		
 		$AnimatedSprite.play("jump")
@@ -76,6 +81,7 @@ func _physics_process(delta):
 		else:
 			$AnimatedSprite.frame = 1
 		$AnimatedSprite.stop()
+	
 	velocity.x = clamp(velocity.x, -82, 82)
 	
 	$AnimatedSprite.speed_scale = abs(round(velocity.x)) * 0.05
@@ -106,11 +112,8 @@ func shoot():
 func _on_Area2D_area_entered(area):
 	if recuperation > 9.9 and area.is_in_group("Bullet"):
 		damage(-1)
-		#chances = 1
+		player.juiceCamera()
 		Global.score += 500
-	#if area.is_in_group("Mortal"):
-	#	position.y = -50
-	#	velocity.y = 0
 
 func damage(damage):
 	life += damage

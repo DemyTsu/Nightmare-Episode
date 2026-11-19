@@ -11,7 +11,7 @@
 
 [resource]
 frames = 8
-fps = 52.0
+fps = 64.0
 frame_0/texture = ExtResource( 4 )
 frame_1/texture = ExtResource( 1 )
 frame_1/delay_sec = 0.0
